@@ -1,0 +1,1848 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استبيان بيانات عام 2026 — إيبروم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1b4f8f; --blue-2:#2c6bb8; --blue-soft:#eaf1fa; --green:#2f8a4e; --green-soft:#e8f5ec;
+  --amber:#a86500; --amber-soft:#fdf3e2; --red:#b3261e; --red-soft:#fdecea;
+  --ink:#1d2430; --ink-2:#4a5566; --ink-3:#7b8594; --line:#dfe4eb; --bg:#f5f7fa; --card:#fff;
+  --r:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6}
+button,input,select,textarea{font:inherit;color:inherit}
+.hidden{display:none!important}
+
+/* top bar */
+.top{background:var(--blue);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:20}
+.top h1{font-size:17px;margin:0;font-weight:600}
+.top .sub{font-size:13px;opacity:.85}
+.top .sp{flex:1}
+.top .who{font-size:13px;opacity:.9}
+.linkbtn{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;padding:0;font-size:13px}
+
+/* login */
+.center{max-width:460px;margin:8vh auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.card h2{margin:0 0 6px;font-size:20px;color:var(--blue)}
+.muted{color:var(--ink-2);font-size:14px}
+.small{font-size:13px;color:var(--ink-3)}
+
+label.f{display:block;margin:14px 0 4px;font-weight:500;font-size:14px}
+label.f .req{color:var(--red);margin-inline-start:3px}
+input[type=text],input[type=password],input[type=email],input[type=tel],input[type=date],select,textarea{
+  width:100%;padding:9px 11px;border:1px solid #c9d1dc;border-radius:8px;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 0 0 3px rgba(44,107,184,.15)}
+textarea{min-height:84px;resize:vertical}
+.num{direction:ltr;text-align:right}
+.bad{border-color:var(--red)!important;background:var(--red-soft)!important}
+.warnf{border-color:var(--amber)!important;background:var(--amber-soft)!important}
+label.chk{display:flex;gap:8px;align-items:flex-start;margin-top:14px;font-size:14px;cursor:pointer}
+label.chk input{margin-top:5px;flex:none}
+.help{font-size:12.5px;color:var(--ink-3);margin-top:3px}
+
+.btn{border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:8px;padding:9px 18px;cursor:pointer;font-weight:500}
+.btn:hover{background:var(--blue-2)}
+.btn.ghost{background:#fff;color:var(--blue)}
+.btn.ghost:hover{background:var(--blue-soft)}
+.btn.green{background:var(--green);border-color:var(--green)}
+.btn.sm{padding:5px 12px;font-size:13px}
+.btn:disabled{opacity:.55;cursor:default}
+.msg{margin-top:12px;padding:9px 12px;border-radius:8px;font-size:14px}
+.msg.err{background:var(--red-soft);color:var(--red)}
+.msg.ok{background:var(--green-soft);color:var(--green)}
+.msg.warn{background:var(--amber-soft);color:var(--amber)}
+
+/* unit list */
+.wrap{max-width:980px;margin:24px auto;padding:0 16px}
+.group{margin:22px 0 8px;font-weight:600;color:var(--blue)}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.unit{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;cursor:pointer;text-align:start;display:flex;flex-direction:column;gap:6px}
+.unit:hover{border-color:var(--blue-2)}
+.unit:disabled{cursor:default;opacity:.6}
+.unit .n{font-weight:500}
+.chip{display:inline-block;font-size:12px;padding:1px 9px;border-radius:20px;background:#eef0f3;color:var(--ink-2);width:max-content}
+.chip.draft{background:var(--amber-soft);color:var(--amber)}
+.chip.submitted{background:var(--green-soft);color:var(--green)}
+.chip.returned{background:var(--red-soft);color:var(--red)}
+/* «returned for correction» note at the top of a form (11b-7) */
+.ret{background:var(--red-soft);border:1px solid #efc6c6;border-radius:var(--r);padding:12px 16px;margin:0 0 16px}
+.ret b.t{color:var(--red);display:block;margin-bottom:4px}
+.ret .note{white-space:pre-wrap;background:#fff;border-radius:6px;padding:8px 10px;margin:6px 0;font-size:14.5px}
+.admrev{background:var(--blue-soft);border-radius:var(--r);padding:10px 14px;margin:0 0 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px}
+.admrev span{flex:1;min-width:200px}
+.rnote{font-size:12px;color:var(--ink-2);margin-top:3px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rbtn{border:1px solid #e3b5b5;background:#fff;border-radius:6px;font-size:12.5px;padding:1px 9px;cursor:pointer;color:var(--red);margin-inline-start:6px}
+.rbtn:hover{background:var(--red-soft)}
+
+/* admin screen (admin password only) */
+.adm{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:16px 0 12px}
+.adm h3{margin:0 0 2px;font-size:17px;color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0 10px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.stat b{display:block;font-size:24px;line-height:1.25;font-weight:600;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--ink-2)}
+.stat.draft b{color:var(--amber)}
+.stat.submitted b{color:var(--green)}
+.stat.returned b{color:var(--red)}
+.pbar{height:8px;background:#eef0f3;border-radius:6px;overflow:hidden;display:flex;margin-bottom:4px}
+.pbar i{display:block;height:100%}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.tools .sp{flex:1}
+.tools select{width:auto;padding:6px 10px}
+.tools .flt{display:inline-flex;align-items:center;gap:6px}
+table.adm-t .chip{white-space:nowrap}
+table.adm-t td{padding:7px 8px;vertical-align:middle}
+table.adm-t .nm{background:none;border:0;padding:0;color:var(--blue);cursor:pointer;text-align:start;font-weight:500}
+table.adm-t .nm:hover{text-decoration:underline}
+table.adm-t .nm:disabled{color:var(--ink-3);cursor:default;text-decoration:none}
+.code{font-family:Consolas,"Courier New",monospace;direction:ltr;unicode-bidi:isolate;font-size:14px}
+.cp{border:1px solid var(--line);background:#fff;border-radius:6px;font-size:12.5px;padding:1px 9px;cursor:pointer;color:var(--blue);margin-inline-start:8px}
+.cp:hover{background:var(--blue-soft)}
+
+/* form */
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;max-width:1180px;margin:20px auto;padding:0 16px 120px}
+.layout>*{min-width:0}
+.nav{position:sticky;top:72px;align-self:start;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px}
+.nav a{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:6px;color:var(--ink-2);text-decoration:none;font-size:13.5px}
+.nav a:hover{background:var(--blue-soft);color:var(--blue)}
+.nav a .k{min-width:22px;color:var(--ink-3)}
+.nav a.done .k{color:var(--green)}
+.nav .head{font-weight:600;color:var(--ink);padding:4px 8px 8px;border-bottom:1px solid var(--line);margin-bottom:6px;font-size:14px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin-bottom:16px;scroll-margin-top:80px}
+.sec h3{margin:0;font-size:17px;color:var(--blue)}
+.sec .intro{margin:4px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.grid .wide{grid-column:1/-1}
+.grid>*{min-width:0}
+.pair{display:grid;grid-template-columns:1fr 140px;gap:8px}
+.asof{display:flex;align-items:center;gap:10px;background:var(--blue-soft);padding:8px 12px;border-radius:8px;margin:10px 0 4px;font-size:14px}
+.asof input{width:180px}
+.calc{margin-top:8px;font-size:14px;color:var(--ink-2)}
+.calc b{color:var(--ink)}
+
+table.rep{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+table.rep th{background:#f0f3f7;font-weight:500;text-align:start;padding:7px 6px;border:1px solid var(--line);font-size:13px}
+table.rep td{border:1px solid var(--line);padding:4px;vertical-align:top}
+table.rep td input,table.rep td select,table.rep td textarea{border:0;padding:6px;border-radius:4px;min-height:0}
+table.rep td textarea{min-height:38px}
+table.rep td.x{width:34px;text-align:center}
+table.kpi td.kl{padding:7px 8px;font-size:14px}
+table.kpi td.kl .help{margin:2px 0 0}
+table.kpi .ku{display:block;padding:6px;color:var(--ink-2);font-size:13px}
+table.kpi tr.kh td{background:var(--blue-soft);color:var(--blue);font-weight:500;padding:6px 8px;font-size:13.5px}
+table.kpi td.kd{color:var(--ink-2);font-size:13px;white-space:nowrap;text-align:center;padding:7px 4px;min-width:62px}
+.xbtn{border:0;background:none;color:var(--ink-3);cursor:pointer;font-size:18px;line-height:1}
+.xbtn:hover{color:var(--red)}
+.tblwrap{overflow-x:auto}
+.addrow{margin-top:8px}
+
+.dir{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-top:12px}
+.pcard{border:1px solid var(--line);border-inline-start:4px solid var(--blue-2);border-radius:8px;padding:12px 14px;margin-top:12px;background:#fcfdff}
+.pcard .ch{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.pcard .ch b{color:var(--blue);white-space:nowrap}
+.pcard .ch .sum{flex:1;min-width:0;color:var(--ink-2);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcard .ch .xbtn{width:auto;padding:2px 10px;font-size:13px}
+.dir .t{font-weight:500}
+.dir .t span{color:var(--blue);margin-inline-end:6px}
+
+.files{margin-top:8px;display:flex;flex-direction:column;gap:4px}
+.file{display:flex;align-items:center;gap:8px;font-size:13.5px;background:#f6f8fa;border-radius:6px;padding:4px 8px}
+.file .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file.up{color:var(--ink-3)}
+.file.err{color:var(--red);background:var(--red-soft)}
+
+/* bottom bar */
+.bar{position:fixed;bottom:0;inset-inline:0;background:#fff;border-top:1px solid var(--line);padding:10px 20px;display:flex;gap:12px;align-items:center;z-index:20}
+.bar .state{flex:1;font-size:13.5px;color:var(--ink-2)}
+
+.modal{position:fixed;inset:0;background:rgba(20,28,40,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal .card{max-width:520px;width:100%}
+.modal ul{margin:8px 0;padding-inline-start:20px;max-height:40vh;overflow:auto;font-size:14px}
+.row{display:flex;gap:10px;justify-content:flex-start;margin-top:16px;flex-wrap:wrap}
+
+@media (max-width:820px){
+  .layout{grid-template-columns:minmax(0,1fr);padding-bottom:150px}
+  .sec{padding:16px 14px}
+  table.rep{min-width:640px}
+  .bar{flex-wrap:wrap;padding:8px 12px}
+  .bar .state{flex-basis:100%;order:-1}
+  .pair{grid-template-columns:1fr 110px}
+  .nav{display:none}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .top .sub{display:none}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .adm{padding:14px}
+  table.adm-t{min-width:600px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div>
+    <h1>استبيان بيانات عام 2026</h1>
+    <div class="sub">لإعداد التقرير السنوي والجمعية العامة 2027 — الشركة المصرية لتشغيل وصيانة المشروعات «إيبروم»</div>
+  </div>
+  <div class="sp"></div>
+  <div class="who" id="who"></div>
+</header>
+
+<!-- 1. sign in -->
+<section id="vLogin" class="center hidden">
+  <div class="card">
+    <h2>مرحبًا بكم</h2>
+    <p class="muted">نجمع بهذا الاستبيان بيانات عام 2026 من كل مشروع وخط خدمة وإدارة؛ لنُعِدّ منها التقرير السنوي المقدَّم إلى معالي وزير البترول والثروة المعدنية في الجمعية العامة 2027.</p>
+    <label class="f" for="inName">الاسم والمسمى الوظيفي<span class="req">*</span></label>
+    <input type="text" id="inName" autocomplete="name" placeholder="مثال: م. أحمد علي — مدير المشروع">
+    <label class="f" for="inPw">رمز الدخول<span class="req">*</span></label>
+    <input type="password" id="inPw" autocomplete="current-password" dir="ltr" placeholder="xxxx-xxxx">
+    <div class="help">لكل مشروع أو خط خدمة أو إدارة رمز دخول خاص به، تجدونه في رسالة الدعوة التي وصلتكم بالبريد الإلكتروني. لا يفتح الرمز إلا نموذجكم، فاحتفظوا به ولا تشاركوه مع غير المعنيين.</div>
+    <div class="row"><button class="btn" id="btnLogin">دخول</button></div>
+    <div id="loginMsg"></div>
+  </div>
+</section>
+
+<!-- 2. pick a project / department -->
+<section id="vUnits" class="wrap hidden">
+  <h2 style="margin:0;color:var(--blue);font-size:20px">اختاروا المشروع أو خط الخدمة أو الإدارة</h2>
+  <p class="muted" id="periodLine"></p>
+  <div id="adminBox"></div>
+  <div id="unitList"></div>
+</section>
+
+<!-- 3. the form -->
+<section id="vForm" class="hidden">
+  <div class="layout">
+    <nav class="nav" id="nav"></nav>
+    <main id="formBody"></main>
+  </div>
+  <div class="bar">
+    <button class="btn ghost sm" id="btnBack">→ العودة إلى القائمة</button>
+    <div class="state" id="saveState"></div>
+    <button class="btn ghost" id="btnSave">حفظ المسودة</button>
+    <button class="btn green" id="btnSubmit">إرسال نهائي</button>
+  </div>
+</section>
+
+<div id="modal" class="modal hidden"><div class="card" id="modalCard"></div></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   SETTINGS
+   ===================================================================== */
+var API_URL = 'https://script.google.com/macros/s/AKfycbw73ogDdaK5SrXYCNSuyzNHL-AknMQ_EWATw8zGbye-Ab3hGhoXbptqvcfH325DDpI/exec';
+var AUTOSAVE_MS = 120000;           // also save to the server every 2 minutes while there are changes
+var MAX_FILE_MB = 10;
+
+/* =====================================================================
+   PICK LISTS
+   ===================================================================== */
+var U_QTY = ['طن','ألف طن','مليون طن','برميل','ألف برميل','مليون برميل','برميل/يوم','م³','ألف م³','مليون قدم³','مليار قدم³','ميجاواط ساعة','ناقلة','عدد','أخرى'];
+var U_VAL = ['جنيه مصري','ألف جنيه','مليون جنيه','دولار أمريكي','ألف دولار','مليون دولار','يورو','%','ساعة','يوم','طن','م³','ميجاواط ساعة','طن مكافئ CO₂','عدد','أخرى'];
+var CURR = ['جنيه مصري','دولار أمريكي','يورو','أخرى'];
+
+/* =====================================================================
+   FORM DEFINITIONS  (type A = project · type B = service line · type C = department)
+   Block D (Minister's 9 directives) is PARKED — Tariq, 1 Dec 2026: "build it later".
+   Its text and code stay here; set SHOW_MINISTER_BLOCK = true to bring it back.
+   field: {id, label, type, req, help, unit:[list] | units:'fixed text', options:[...], wide}
+   soft number checks (warn, never block): notMore · max · jump · sumTo — see SOFT CHECKS below
+   types: text · textarea · number · date · select · money · measure (number + unit list) · table · cards (repeating group of fields) · files
+          · kpis (fixed rows x years table, see DEPT)
+   ===================================================================== */
+var SHOW_MINISTER_BLOCK = false;
+
+var DIRECTIVES = [
+  'برنامج تدريب مدعوم بالأرقام يُكوِّن «فريق توسع» جاهزًا دون تعيينات جديدة، يُنتدَب أفراده بين المشروعات.',
+  'خطة خمسية حتى 2030 تجمع مستهدفات الإيرادات وخطة تدريب موازية لها.',
+  'رؤية تحدد بوضوح المجال الذي تتصدّره الشركة (التشغيل والأعمال الأساسية).',
+  'التوسع داخل مصر وخارجها في تشغيل معامل التكرير ورفع كفاءتها.',
+  'أن تصبح إيبروم المرجع في معامل التكرير الجديدة والمعاد تشغيلها في كل إقليم.',
+  'التكامل مع بتروجت وإنبي وصان مصر في مشروعاتها.',
+  'توظيف الذكاء الاصطناعي والتحول الرقمي في التشغيل والصيانة التنبؤية.',
+  'أن تنعكس زيادة الإنتاجية في المواقع على قيمة العقود.',
+  'الموانئ والمستودعات الاستراتيجية مجالًا لتنويع أعمال الشركة.'
+];
+
+var SECTION_D = {
+  id:'dMin', title:'توجيهات معالي الوزير في الجمعية العامة 2026', directives:true,
+  intro:'وجّه معالي الوزير تسعة توجيهات في الجمعية العامة 2026، وسنعرض في 2027 ما تحقق منها. أجيبوا عن كل توجيه: هل يخص موقعكم؟ وإن كان، فما الذي أنجزتموه في 2026، وما الرقم الذي يثبته؟'
+};
+
+var FORMS = {
+  A: {
+    title:'نموذج المشروع',
+    sections:[
+      { id:'s1', title:'البيانات الأساسية', fields:[
+        {id:'client', label:'العميل (الشركة المالكة)', type:'text', req:true},
+        {id:'since', label:'سنة بدء أعمال إيبروم في الموقع', type:'number', units:'سنة', req:true, help:'مثال: 2009'},
+        {id:'ctype', label:'نوع العقد', type:'select', req:true, options:['تشغيل وصيانة','دعم فني','أوامر عمل','توفير كوادر متخصصة','أخرى']},
+        {id:'cvalue', label:'قيمة العقد', type:'money', help:'اختاروا العملة، ثم حدِّدوا في الحقل التالي أهي قيمة سنوية أم إجمالية.'},
+        {id:'cbasis', label:'نوع القيمة', type:'select', options:['سنوية','إجمالية عن مدة العقد']},
+        {id:'cend', label:'تاريخ انتهاء العقد الحالي', type:'date'},
+        {id:'renew', label:'موقف تجديد العقد في 2026', type:'select', options:['لم يحن موعد التجديد','جُدِّد','قيد التفاوض','انتهى ولم يُجدَّد']},
+        {id:'renewPct', label:'نسبة تغيّر قيمة العقد عند التجديد', type:'number', units:'% سنويًا', help:'مثال: 2 إذا زادت القيمة 2% سنويًا. اتركوا الحقل فارغًا إن لم يُجدَّد العقد.'},
+        {id:'staff', label:'عدد العاملين في الموقع في 31 ديسمبر 2026', type:'number', units:'فرد', req:true},
+        {id:'staffLocal', label:'منهم من العمالة المحلية (أبناء المنطقة أو البلد المضيف)', type:'number', units:'فرد', notMore:'staff'},
+        {id:'contact', label:'مسؤول البيانات (الاسم والمسمى الوظيفي)', type:'text', req:true},
+        {id:'phone', label:'رقم الهاتف المحمول', type:'tel', req:true},
+        {id:'email', label:'البريد الإلكتروني', type:'email'}
+      ]},
+      { id:'s2', title:'الإنتاج والطاقة التشغيلية', asof:true,
+        intro:'أدخلوا كل خام أو منتج أو كمية متداولة في سطر مستقل، واحرصوا على اختيار الوحدة الصحيحة (طن أم برميل)؛ تجنبًا لخلط الوحدات في التقرير.',
+        fields:[
+        {id:'prod', type:'table', wide:true, cols:[
+          {id:'item', label:'البند (خام / منتج / شحنات)', type:'text', w:'26%'},
+          {id:'unit', label:'الوحدة', type:'select', options:U_QTY, w:'14%'},
+          {id:'design', label:'الطاقة التصميمية (سنويًا)', type:'number'},
+          {id:'y2024', label:'فعلي 2024', type:'number'},
+          {id:'y2025', label:'فعلي 2025', type:'number'},
+          {id:'y2026', label:'فعلي 2026', type:'number', notMore:'design'}
+        ], minRows:3, rowName:'item', jump:['y2025','y2026']},
+        {id:'avail', label:'نسبة الإتاحة التشغيلية في 2026', type:'number', units:'%', max:100},
+        {id:'planAch', label:'نسبة تحقيق خطة الإنتاج في 2026', type:'number', units:'%'}
+      ]},
+      { id:'s3', title:'الصيانة والمعدات', asof:true, fields:[
+        {id:'woPlan', label:'أوامر العمل المخططة في 2026', type:'number', units:'أمر عمل'},
+        {id:'woDone', label:'أوامر العمل المنفّذة في 2026', type:'number', units:'أمر عمل', notMore:'woPlan'},
+        {id:'pmPlans', label:'عدد خطط الصيانة الوقائية', type:'number', units:'خطة'},
+        {id:'cmCount', label:'أوامر الصيانة التصحيحية (الأعطال)', type:'number', units:'أمر عمل'},
+        {id:'eqStatic', label:'عدد المعدات الثابتة', type:'number', units:'معدة'},
+        {id:'eqRot', label:'عدد المعدات الدوّارة', type:'number', units:'معدة'},
+        {id:'eqOther', label:'معدات أخرى (كهربائية وأجهزة قياس وتحكم)', type:'number', units:'معدة'},
+        {id:'cmms', label:'نظام إدارة الصيانة المستخدم', type:'select', options:['SAP PM','Oracle EAM','Maximo','نظام آخر','لا يُستخدم نظام']}
+      ], calc:'maint'},
+      { id:'s4', title:'التوقفات والعمرات', intro:'سجّلوا كل عمرة أو توقف (مخطط أو طارئ) في 2026 في سطر مستقل.', fields:[
+        {id:'ta', type:'table', wide:true, cols:[
+          {id:'unit', label:'الوحدة الإنتاجية', type:'text', w:'18%'},
+          {id:'kind', label:'النوع', type:'select', options:['عمرة مخططة','توقف مخطط','توقف طارئ'], w:'14%'},
+          {id:'from', label:'من', type:'date'},
+          {id:'to', label:'إلى', type:'date'},
+          {id:'days', label:'المدة (يوم)', type:'number', w:'9%'},
+          {id:'result', label:'السبب والنتيجة', type:'textarea', w:'28%'}
+        ], minRows:1}
+      ]},
+      { id:'s5', title:'التعديلات الهندسية (MOC)', fields:[
+        {id:'mocDone', label:'التعديلات المكتملة في 2026', type:'number', units:'تعديل'},
+        {id:'mocOpen', label:'التعديلات الجارية في نهاية 2026', type:'number', units:'تعديل'},
+        {id:'moc', type:'table', wide:true, cols:[
+          {id:'desc', label:'التعديل', type:'textarea', w:'40%'},
+          {id:'state', label:'الحالة', type:'select', options:['مكتمل','جارٍ','مخطط'], w:'14%'},
+          {id:'benefit', label:'العائد', type:'textarea'}
+        ], minRows:1}
+      ]},
+      { id:'s6', title:'الإنجازات والوفورات بالأرقام',
+        intro:'اكتبوا لكل إنجاز أثره المقيس بالأرقام: مبلغًا أو نسبة أو ساعات أو أطنانًا؛ فالتقرير يُبنى على الأرقام لا على الأوصاف.',
+        fields:[
+        {id:'gains', type:'table', wide:true, cols:[
+          {id:'action', label:'الإنجاز', type:'textarea', w:'32%'},
+          {id:'impact', label:'الأثر المحقق', type:'textarea', w:'24%'},
+          {id:'value', label:'القيمة', type:'number', w:'12%'},
+          {id:'unit', label:'الوحدة', type:'select', options:U_VAL, w:'14%'},
+          {id:'basis', label:'التكرار', type:'select', options:['سنويًا','مرة واحدة'], w:'12%'}
+        ], minRows:3}
+      ]},
+      { id:'s7', title:'أعمال إضافية خارج نطاق العقد', fields:[
+        {id:'extra', type:'table', wide:true, cols:[
+          {id:'desc', label:'وصف العمل', type:'textarea', w:'55%'},
+          {id:'value', label:'قيمته أو أثره', type:'number'},
+          {id:'unit', label:'الوحدة', type:'select', options:U_VAL}
+        ], minRows:1}
+      ]},
+      { id:'s8', title:'السلامة والصحة المهنية وحماية البيئة', asof:true, fields:[
+        {id:'safeYear', label:'ساعات العمل الآمنة في 2026', type:'number', units:'ساعة', help:'رقم عام 2026 وحده، لا الرقم التراكمي.'},
+        {id:'safeCum', label:'ساعات العمل الآمنة التراكمية منذ آخر إصابة مضيّعة للوقت', type:'number', units:'ساعة'},
+        {id:'lti', label:'إصابات مضيّعة للوقت (LTI)', type:'number', units:'إصابة'},
+        {id:'fatal', label:'حالات الوفاة', type:'number', units:'حالة'},
+        {id:'fires', label:'الحرائق', type:'number', units:'حالة'},
+        {id:'env', label:'الحوادث البيئية', type:'number', units:'حالة'},
+        {id:'permits', label:'تصاريح العمل الصادرة', type:'number', units:'تصريح'},
+        {id:'obs', label:'ملاحظات السلامة المسجّلة', type:'number', units:'ملاحظة'},
+        {id:'drills', label:'تمارين الطوارئ ومكافحة الحريق', type:'number', units:'تمرين'},
+        {id:'hseHrs', label:'ساعات التدريب على السلامة', type:'number', units:'ساعة'}
+      ]},
+      { id:'s9', title:'التدريب وبناء القدرات', asof:true,
+        intro:'نرصد في هذا القسم الكوادر المدرَّبة الجاهزة للانتداب إلى مشروعات جديدة داخل مصر وخارجها دون تعيينات جديدة.',
+        fields:[
+        {id:'trProg', label:'البرامج التدريبية المنفّذة', type:'number', units:'برنامج'},
+        {id:'trPeople', label:'عدد المتدربين', type:'number', units:'فرد'},
+        {id:'trHours', label:'إجمالي ساعات التدريب', type:'number', units:'ساعة'},
+        {id:'certs', label:'الشهادات الدولية التي حصل عليها العاملون', type:'number', units:'شهادة'},
+        {id:'ready', label:'العاملون المؤهَّلون للانتداب إلى مشروعات جديدة', type:'number', units:'فرد', notMore:'s1.staff'},
+        {id:'seconded', label:'العاملون المنتدَبون فعليًا في 2026 إلى مشروعات أخرى أو خارج مصر', type:'number', units:'فرد', notMore:'s1.staff'},
+        {id:'certList', label:'أبرز الشهادات والبرامج التدريبية', type:'textarea', wide:true}
+      ]},
+      { id:'s10', title:'التحول الرقمي والذكاء الاصطناعي', fields:[
+        {id:'digital', type:'table', wide:true, cols:[
+          {id:'tool', label:'الأداة أو النظام', type:'text', w:'22%'},
+          {id:'use', label:'الغرض', type:'textarea', w:'28%'},
+          {id:'since', label:'تاريخ التشغيل', type:'date'},
+          {id:'value', label:'الأثر المقيس', type:'number', w:'10%'},
+          {id:'unit', label:'الوحدة', type:'select', options:U_VAL, w:'13%'}
+        ], minRows:1}
+      ]},
+      { id:'s11', title:'التحديات والدعم المطلوب', fields:[
+        {id:'issues', label:'أبرز التحديات التي واجهت الموقع في 2026', type:'textarea', wide:true},
+        {id:'support', label:'الدعم المطلوب من الإدارة العليا أو الهيئة المصرية العامة للبترول أو الوزارة', type:'textarea', wide:true},
+        {id:'plan2027', label:'أبرز المستهدفات في 2027', type:'textarea', wide:true}
+      ]},
+      { id:'s12', title:'المرفقات والمستندات الداعمة', intro:'أرفقوا ما يدعم إجاباتكم: صورًا وتقارير وخطابات شكر وشهادات (بحد أقصى ' + MAX_FILE_MB + ' ميجابايت للملف الواحد).', fields:[
+        {id:'files', type:'files', wide:true},
+        {id:'filesNote', label:'ملاحظات على المرفقات', type:'textarea', wide:true}
+      ]}
+    ]
+  },
+
+  /* type B = service line (technical support, HSE services, digital, energy, process safety, capacity building) */
+  B: {
+    title:'نموذج خط الخدمة',
+    sections:[
+      { id:'s1', title:'البيانات الأساسية', fields:[
+        {id:'manager', label:'مدير خط الخدمة', type:'text', req:true},
+        {id:'staff', label:'عدد العاملين في خط الخدمة في 31 ديسمبر 2026', type:'number', units:'فرد', req:true},
+        {id:'staffEng', label:'منهم مهندسون واستشاريون', type:'number', units:'فرد', notMore:'staff'},
+        {id:'rev', label:'إيرادات خط الخدمة في 2026', type:'money', help:'القيمة المفوترة في 2026 إن توافرت لديكم.'},
+        {id:'contact', label:'مسؤول البيانات (الاسم والمسمى الوظيفي)', type:'text', req:true},
+        {id:'phone', label:'رقم الهاتف المحمول', type:'tel', req:true},
+        {id:'email', label:'البريد الإلكتروني', type:'email'}
+      ]},
+      { id:'s2', title:'مشروعات العملاء في 2026', asof:true, calc:'cards',
+        intro:'خصِّصوا بطاقة لكل مشروع نفّذه خط الخدمة لعميل في 2026، اكتمل أم ما زال جاريًا. واكتبوا الأثر الذي حققه المشروع للعميل بالأرقام: مبلغًا موفَّرًا أو نسبة أو ساعات أو أطنانًا.',
+        fields:[
+        {id:'projects', type:'cards', wide:true, minRows:1, item:'المشروع', add:'+ إضافة مشروع', fields:[
+          {id:'client', label:'العميل', type:'text', req:true},
+          {id:'name', label:'اسم المشروع', type:'text', req:true},
+          {id:'kind', label:'طبيعة الأعمال', type:'select', options:['دراسة أو تقييم','تصميم أو مراجعة هندسية','توريد وتنفيذ','إشراف وتمثيل المالك','تشغيل تجريبي وبدء تشغيل','تدريب','أخرى']},
+          {id:'value', label:'قيمة التعاقد', type:'money'},
+          {id:'start', label:'تاريخ البدء', type:'date'},
+          {id:'end', label:'تاريخ الانتهاء المخطط', type:'date'},
+          {id:'status', label:'موقف المشروع', type:'select', req:true, options:['لم يبدأ بعد','جارٍ','مكتمل','متوقف مؤقتًا','أُلغي']},
+          {id:'pct', label:'نسبة الإنجاز', type:'number', units:'%', max:100},
+          {id:'team', label:'عدد العاملين في المشروع', type:'number', units:'فرد'},
+          {id:'cert', label:'شهادة إنجاز أو خطاب شكر من العميل', type:'select', options:['يوجد، وأرفقناه في قسم المرفقات','يوجد، ولم نرفقه بعد','لا يوجد']},
+          {id:'miles', label:'المراحل التي أُنجزت في 2026', type:'textarea', wide:true, help:'اذكروا كل مرحلة وتاريخ إنجازها، مثل: تسليم التقرير المبدئي — 30 يونيو 2026.'},
+          {id:'next', label:'المرحلة التالية', type:'text'},
+          {id:'nextDate', label:'موعدها المخطط', type:'date'},
+          {id:'impact', label:'الأثر الذي حققه المشروع للعميل', type:'textarea', wide:true, help:'مثال: خفض استهلاك الوقود في الأفران 12%، أو توفير 300 ألف دولار سنويًا.'},
+          {id:'impVal', label:'قيمة الأثر', type:'measure', options:U_VAL},
+          {id:'impBasis', label:'تكرار الأثر', type:'select', options:['سنويًا','مرة واحدة']},
+          {id:'issues', label:'العقبات وما يحتاجه المشروع', type:'textarea', wide:true}
+        ]}
+      ]},
+      { id:'s3', title:'العروض والفرص الجديدة',
+        intro:'سجّلوا العروض الفنية والمالية التي قدّمها خط الخدمة في 2026، داخل مصر وخارجها، وما آل إليه كل عرض.',
+        fields:[
+        {id:'offers', type:'table', wide:true, cols:[
+          {id:'client', label:'العميل', type:'text', w:'18%'},
+          {id:'desc', label:'موضوع العرض', type:'textarea', w:'28%'},
+          {id:'country', label:'الدولة', type:'text', w:'11%'},
+          {id:'value', label:'القيمة التقديرية', type:'number', w:'11%'},
+          {id:'cur', label:'العملة', type:'select', options:CURR, w:'12%'},
+          {id:'state', label:'الموقف', type:'select', options:['قيد الإعداد','قُدِّم وينتظر الرد','قيد التفاوض','تحوّل إلى تعاقد','لم يُرسَ علينا'], w:'15%'}
+        ], minRows:1}
+      ]},
+      { id:'s4', title:'الكوادر والتدريب والاعتمادات', asof:true,
+        intro:'نرصد في هذا القسم الكوادر المدرَّبة في خط الخدمة الجاهزة للانتداب إلى مشروعات جديدة داخل مصر وخارجها.',
+        fields:[
+        {id:'trPeople', label:'عدد المتدربين من العاملين في خط الخدمة', type:'number', units:'فرد'},
+        {id:'trHours', label:'إجمالي ساعات التدريب', type:'number', units:'ساعة'},
+        {id:'certs', label:'الشهادات الدولية التي حصل عليها العاملون', type:'number', units:'شهادة'},
+        {id:'ready', label:'العاملون المؤهَّلون للانتداب إلى مشروعات جديدة', type:'number', units:'فرد', notMore:'s1.staff'},
+        {id:'seconded', label:'العاملون المنتدَبون فعليًا في 2026 إلى مشروعات أخرى أو خارج مصر', type:'number', units:'فرد', notMore:'s1.staff'},
+        {id:'accred', label:'الاعتمادات والتأهيلات التي حصل عليها خط الخدمة', type:'textarea', wide:true, help:'مثل: شهادات الأيزو، أو القيد في قوائم الموردين المعتمدين لدى الشركات، أو اعتماد جهة دولية.'},
+        {id:'tools', label:'البرمجيات والتقنيات الجديدة التي أدخلها خط الخدمة في 2026', type:'textarea', wide:true}
+      ]},
+      { id:'s5', title:'التحديات والدعم المطلوب', fields:[
+        {id:'issues', label:'أبرز التحديات التي واجهت خط الخدمة في 2026', type:'textarea', wide:true},
+        {id:'support', label:'الدعم المطلوب من الإدارة العليا أو الهيئة المصرية العامة للبترول أو الوزارة', type:'textarea', wide:true},
+        {id:'plan2027', label:'أبرز المستهدفات في 2027', type:'textarea', wide:true, help:'مثل: عملاء جدد، أو خدمات جديدة، أو أسواق خارج مصر.'}
+      ]},
+      { id:'s6', title:'المرفقات والمستندات الداعمة', intro:'أرفقوا ما يدعم إجاباتكم: تقارير وشهادات إنجاز وخطابات شكر وصورًا (بحد أقصى ' + MAX_FILE_MB + ' ميجابايت للملف الواحد).', fields:[
+        {id:'files', type:'files', wide:true},
+        {id:'filesNote', label:'ملاحظات على المرفقات', type:'textarea', wide:true}
+      ]}
+    ]
+  },
+
+  /* type C = corporate department. Sections 2 (and 3, when the department has one) come from DEPT below,
+     keyed by unit id; a department not listed in DEPT gets a free KPI table (DEPT_FREE). */
+  C: {
+    title:'نموذج الإدارة',
+    build: function (unit) {
+      var d = DEPT[unit.id] || DEPT_FREE;
+      var secs = [
+        { id:'s1', title:'البيانات الأساسية', fields:[
+          {id:'head', label:'مدير الإدارة', type:'text', req:true},
+          {id:'staff', label:'عدد العاملين في الإدارة في 31 ديسمبر 2026', type:'number', units:'فرد', req:true},
+          {id:'contact', label:'مسؤول البيانات (الاسم والمسمى الوظيفي)', type:'text', req:true},
+          {id:'phone', label:'رقم الهاتف المحمول', type:'tel', req:true},
+          {id:'email', label:'البريد الإلكتروني', type:'email'}
+        ]},
+        { id:'s2', title:d.title, asof:true, intro:KPI_INTRO + (d.intro ? ' ' + d.intro : ''), fields:d.kpi }
+      ];
+      if (d.more) secs.push({ id:'s3', title:d.more.title, intro:d.more.intro, asof:d.more.asof, sum:d.more.sum, fields:d.more.fields });
+      return secs.concat([
+        { id:'s4', title:'الإنجازات والمبادرات بالأرقام',
+          intro:'اكتبوا لكل إنجاز حققته الإدارة في 2026 أثره المقيس بالأرقام: مبلغًا أو نسبة أو ساعات أو أيامًا؛ فالتقرير يُبنى على الأرقام لا على الأوصاف.',
+          fields:[
+          {id:'gains', type:'table', wide:true, cols:[
+            {id:'action', label:'الإنجاز', type:'textarea', w:'32%'},
+            {id:'impact', label:'الأثر المحقق', type:'textarea', w:'24%'},
+            {id:'value', label:'القيمة', type:'number', w:'12%'},
+            {id:'unit', label:'الوحدة', type:'select', options:U_VAL, w:'14%'},
+            {id:'basis', label:'التكرار', type:'select', options:['سنويًا','مرة واحدة'], w:'12%'}
+          ], minRows:3}
+        ]},
+        { id:'s5', title:'التحديات والدعم المطلوب', fields:[
+          {id:'issues', label:'أبرز التحديات التي واجهت الإدارة في 2026', type:'textarea', wide:true},
+          {id:'support', label:'الدعم المطلوب من الإدارة العليا أو الهيئة المصرية العامة للبترول أو الوزارة', type:'textarea', wide:true},
+          {id:'plan2027', label:'أبرز مستهدفات الإدارة في 2027', type:'textarea', wide:true}
+        ]},
+        { id:'s6', title:'المرفقات والمستندات الداعمة', intro:'أرفقوا ما يدعم إجاباتكم: تقارير وقوائم وشهادات وصورًا (بحد أقصى ' + MAX_FILE_MB + ' ميجابايت للملف الواحد).', fields:[
+          {id:'files', type:'files', wide:true},
+          {id:'filesNote', label:'ملاحظات على المرفقات', type:'textarea', wide:true}
+        ]}
+      ]);
+    }
+  }
+};
+
+/* =====================================================================
+   DEPARTMENT KPI TABLES (form C) — rows from DATA MAP §0 / §5 / §6 / §7.
+   kpis row: {id, label, unit:'fixed text'} or {id, label, unitOpts:[...]} (chosen per row) or {head:'group title'}.
+   Default columns: actual 2025 · actual 2026 · target 2027 · change (auto) · notes.  cols:[…] replaces them.
+   ===================================================================== */
+var KPI_INTRO = 'أدخلوا أرقام الشركة كلها، لا أرقام الإدارة وحدها. وراجعوا رقم 2025 كما ورد في تقرير العام الماضي وصحّحوه إن لزم؛ إذ تضاربت بعض الأرقام بين التقرير والعرض التقديمي. وإن لم يتوافر رقم فاتركوا خانته فارغة واذكروا السبب في عمود الملاحظات.';
+var U_MONEY = ['مليون جنيه','مليون دولار','ألف جنيه','ألف دولار'];
+var ISO_COLS = [
+  {id:'state', label:'الموقف', type:'select', options:['سارية','جُدِّدت في 2026','قيد الحصول عليها','منتهية','لا تنطبق']},
+  {id:'exp', label:'تاريخ الانتهاء', type:'date'},
+  {id:'body', label:'جهة المنح', type:'text'}
+];
+var STATE_OFFER = ['قيد الإعداد','قُدِّم وينتظر الرد','قيد التفاوض','تحوّل إلى تعاقد','لم يُرسَ علينا'];
+
+var DEPT = {
+  C01: { title:'المؤشرات المالية', intro:'انقلوا الأرقام من القوائم المالية، واختاروا العملة في كل سطر.',
+    kpi:[
+      {id:'k', type:'kpis', rows:[
+        {id:'rev', label:'الإيرادات', unitOpts:U_MONEY},
+        {id:'gross', label:'مجمل الربح', unitOpts:U_MONEY},
+        {id:'net', label:'صافي الربح', unitOpts:U_MONEY},
+        {id:'intlRev', label:'إيرادات المشروعات خارج مصر', unitOpts:U_MONEY},
+        {id:'intlPct', label:'نسبة الإيرادات من خارج مصر', unit:'%'},
+        {id:'contracts', label:'العقود السارية في نهاية العام', unit:'عقد'},
+        {id:'cValue', label:'القيمة السنوية للعقود السارية', unitOpts:U_MONEY},
+        {id:'overdue', label:'المستحقات المتأخرة لدى العملاء أكثر من 90 يومًا', unitOpts:U_MONEY},
+        {id:'ecl', label:'مخصص الخسائر الائتمانية المتوقعة', unitOpts:U_MONEY}
+      ]},
+      {id:'fx', label:'سعر صرف الدولار المعتمد في القوائم المالية لعام 2026', type:'number', units:'جنيه لكل دولار'},
+      {id:'audit', label:'حالة أرقام 2026', type:'select', options:['معتمدة من مراقب الحسابات','أولية قبل المراجعة']}
+    ],
+    more:{ title:'الإيرادات حسب العميل', asof:true,
+      intro:'سجّلوا إيرادات كل عميل أو عقد في سطر مستقل؛ لنربط نمو الإيرادات بالمشروعات التي حققته.',
+      fields:[
+        {id:'byClient', type:'table', wide:true, cols:[
+          {id:'client', label:'العميل أو المشروع', type:'text', w:'30%'},
+          {id:'country', label:'الدولة', type:'text', w:'13%'},
+          {id:'y2025', label:'إيرادات 2025', type:'number'},
+          {id:'y2026', label:'إيرادات 2026', type:'number'},
+          {id:'unit', label:'الوحدة', type:'select', options:U_MONEY, w:'16%'}
+        ], minRows:5}
+      ]}
+  },
+
+  C02: { title:'مؤشرات الموارد البشرية',
+    kpi:[
+      {id:'k', type:'kpis', rows:[
+        {id:'staff', label:'إجمالي العاملين في 31 ديسمبر', unit:'فرد', help:'العدد في نهاية العام، لا في تاريخ لاحق.'},
+        {id:'hires', label:'المعيَّنون الجدد خلال العام', unit:'فرد'},
+        {id:'leavers', label:'من انتهت خدمتهم خلال العام', unit:'فرد'},
+        {id:'tech', label:'نسبة الكوادر الفنية من إجمالي العاملين', unit:'%'},
+        {id:'senior', label:'نسبة الإدارة العليا من إجمالي العاملين', unit:'%'},
+        {id:'womenSenior', label:'نسبة المرأة في الإدارة العليا', unit:'%'},
+        {id:'womenLead', label:'الإدارات التي تقودها سيدات', unit:'إدارة'},
+        {id:'abroad', label:'العاملون في مشروعات خارج مصر', unit:'فرد', notMore:'staff'},
+        {id:'seconded', label:'العاملون المنتدَبون بين المشروعات خلال العام', unit:'فرد', notMore:'staff'},
+        {id:'leaders', label:'خريجو برنامج الوزارة لإعداد القيادات', unit:'فرد'},
+        {head:'توزيع العاملين حسب الفئة العمرية في 31 ديسمبر'},
+        {id:'age1', label:'أقل من 30 سنة', unit:'فرد'},
+        {id:'age2', label:'من 30 إلى 39 سنة', unit:'فرد'},
+        {id:'age3', label:'من 40 إلى 49 سنة', unit:'فرد'},
+        {id:'age4', label:'50 سنة فأكثر', unit:'فرد'}
+      ], sumTo:{ rows:['age1','age2','age3','age4'], row:'staff', label:'الفئات العمرية' }},
+      {id:'target2030', label:'العدد المستهدف للعاملين في 2030 وفق الخطة المعتمدة', type:'number', units:'فرد'}
+    ]
+  },
+
+  C03: { title:'مؤشرات التدريب وبناء القدرات',
+    kpi:[
+      {id:'k', type:'kpis', rows:[
+        {id:'prog', label:'البرامج التدريبية المنفّذة', unit:'برنامج'},
+        {id:'people', label:'العاملون المتدرِّبون', unit:'فرد', help:'يُحسب الفرد مرة واحدة وإن حضر أكثر من برنامج.'},
+        {id:'hours', label:'إجمالي ساعات التدريب', unit:'ساعة'},
+        {id:'external', label:'المتدرِّبون من خارج الشركة (عملاء وجهات أخرى)', unit:'فرد'},
+        {id:'ready', label:'العاملون المؤهَّلون للانتداب إلى مشروعات جديدة («فريق التوسع»)', unit:'فرد'},
+        {id:'univ', label:'الجامعات المتعاونة', unit:'جامعة'},
+        {id:'univHrs', label:'ساعات التدريب بالتعاون مع الجامعات', unit:'ساعة'},
+        {head:'الشهادات الدولية التي حصل عليها العاملون خلال العام'},
+        {id:'cInsp', label:'الفحص وسلامة الأصول', unit:'شهادة'},
+        {id:'cRel', label:'الاعتمادية', unit:'شهادة'},
+        {id:'cPs', label:'سلامة العمليات', unit:'شهادة'},
+        {id:'cHseq', label:'السلامة والصحة المهنية والجودة', unit:'شهادة'},
+        {id:'cEn', label:'الطاقة', unit:'شهادة'},
+        {id:'cTrainer', label:'مدرِّبون دوليون معتمدون', unit:'شهادة'},
+        {id:'cOther', label:'مجالات أخرى', unit:'شهادة'},
+        {head:'الدراسات العليا: إجمالي الحاصلين عليها من العاملين حتى نهاية العام'},
+        {id:'pgDip', label:'دبلوم الدراسات العليا', unit:'فرد'},
+        {id:'mscA', label:'الماجستير الأكاديمي', unit:'فرد'},
+        {id:'mscP', label:'الماجستير المهني', unit:'فرد'},
+        {id:'phdA', label:'الدكتوراه الأكاديمية', unit:'فرد'},
+        {id:'phdP', label:'الدكتوراه المهنية', unit:'فرد'}
+      ]},
+      {id:'accred', label:'اعتماد مركز التدريب (الجهة المانحة وتاريخ الانتهاء)', type:'text', wide:true},
+      {id:'highlights', label:'أبرز البرامج التدريبية والشهادات في 2026', type:'textarea', wide:true}
+    ]
+  },
+
+  C04: { title:'مؤشرات الجودة',
+    kpi:[
+      {id:'k', type:'kpis', rows:[
+        {id:'intAud', label:'عمليات التدقيق الداخلي', unit:'عملية'},
+        {id:'extAud', label:'عمليات التدقيق الخارجي', unit:'عملية'},
+        {id:'ncrOpen', label:'حالات عدم المطابقة المسجّلة', unit:'حالة'},
+        {id:'ncrClosed', label:'حالات عدم المطابقة المغلقة', unit:'حالة', notMore:'ncrOpen'},
+        {id:'csat', label:'نسبة رضا العملاء', unit:'%', help:'وفق آخر استبيان أُجري خلال العام.'},
+        {id:'sites', label:'المواقع المشمولة بنظام الإدارة المتكامل', unit:'موقع'},
+        {id:'aware', label:'دورات التوعية بالجودة', unit:'دورة'}
+      ]}
+    ],
+    more:{ title:'شهادات الأيزو والاعتمادات',
+      fields:[
+        {id:'iso', type:'kpis', noUnit:true, cols:ISO_COLS, rows:[
+          {id:'i9001', label:'ISO 9001 — إدارة الجودة'},
+          {id:'i14001', label:'ISO 14001 — الإدارة البيئية'},
+          {id:'i45001', label:'ISO 45001 — السلامة والصحة المهنية'},
+          {id:'i50001', label:'ISO 50001 — إدارة الطاقة'},
+          {id:'i17025', label:'ISO 17025 — اعتماد المعامل (معمل ميدور)'}
+        ]},
+        {id:'otherCerts', label:'شهادات أو اعتمادات أخرى حصلت عليها الشركة في 2026', type:'textarea', wide:true}
+      ]}
+  },
+
+  C05: { title:'مؤشرات تكنولوجيا المعلومات والتحول الرقمي',
+    kpi:[
+      {id:'k', type:'kpis', rows:[
+        {id:'uptime', label:'نسبة إتاحة مركز البيانات والشبكة', unit:'%'},
+        {id:'incidents', label:'الحوادث السيبرانية المؤثرة في العمل', unit:'حادثة'},
+        {id:'systems', label:'الأنظمة الإلكترونية العاملة', unit:'نظام'},
+        {id:'newSys', label:'الأنظمة الجديدة أو المطوَّرة خلال العام', unit:'نظام'},
+        {id:'eserv', label:'الخدمات الذاتية الإلكترونية المتاحة للعاملين', unit:'خدمة'},
+        {id:'users', label:'المستخدمون الفعليون لبوابة الخدمة الذاتية', unit:'مستخدم'},
+        {id:'sitesNet', label:'المواقع المتصلة بالشبكة الموحدة', unit:'موقع'},
+        {id:'cyberTr', label:'العاملون المدرَّبون على الأمن السيبراني', unit:'فرد'},
+        {id:'ai', label:'تطبيقات الذكاء الاصطناعي المستخدمة في الشركة', unit:'تطبيق'}
+      ]}
+    ],
+    more:{ title:'مشروعات التحول الرقمي في 2026',
+      intro:'سجّلوا كل مشروع وأثره المقيس، مثل: خفض زمن معالجة الطلب من خمسة أيام إلى يوم واحد.',
+      fields:[
+        {id:'projects', type:'table', wide:true, cols:[
+          {id:'name', label:'المشروع أو النظام', type:'text', w:'22%'},
+          {id:'done', label:'ما أُنجز', type:'textarea', w:'28%'},
+          {id:'since', label:'تاريخ التشغيل', type:'date'},
+          {id:'value', label:'الأثر المقيس', type:'number', w:'10%'},
+          {id:'unit', label:'الوحدة', type:'select', options:U_VAL, w:'13%'}
+        ], minRows:3}
+      ]}
+  },
+
+  C06: { title:'مؤشرات السلامة والصحة المهنية وحماية البيئة',
+    intro:'أدخلوا إجمالي الشركة في مواقعها كلها؛ أما أرقام كل موقع فيُدخلها مدير المشروع في نموذج المشروع.',
+    kpi:[
+      {id:'k', type:'kpis', rows:[
+        {id:'safeYear', label:'ساعات العمل الآمنة خلال العام', unit:'ساعة', help:'رقم العام وحده، لا الرقم التراكمي.', notMore:'safeCum'},
+        {id:'safeCum', label:'ساعات العمل الآمنة التراكمية حتى نهاية العام', unit:'ساعة'},
+        {id:'lti', label:'إصابات مضيّعة للوقت (LTI)', unit:'إصابة'},
+        {id:'fatal', label:'حالات الوفاة', unit:'حالة'},
+        {id:'fires', label:'الحرائق', unit:'حالة'},
+        {id:'env', label:'الحوادث البيئية', unit:'حالة'},
+        {id:'obs', label:'ملاحظات السلامة المسجّلة', unit:'ملاحظة'},
+        {id:'permits', label:'تصاريح العمل الصادرة', unit:'تصريح'},
+        {id:'drills', label:'تمارين الطوارئ ومكافحة الحريق', unit:'تمرين'},
+        {id:'audits', label:'جولات التفتيش والتدقيق على السلامة', unit:'جولة'},
+        {id:'hseProg', label:'برامج التدريب على السلامة', unit:'برنامج'},
+        {id:'hsePeople', label:'المتدرِّبون على السلامة من العاملين والمقاولين', unit:'فرد'},
+        {id:'hseHrs', label:'ساعات التدريب على السلامة', unit:'ساعة'},
+        {id:'co2', label:'البصمة الكربونية للشركة', unit:'طن مكافئ CO₂'}
+      ]}
+    ]
+  },
+
+  C07: { title:'مؤشرات المسؤولية المجتمعية',
+    kpi:[
+      {id:'k', type:'kpis', rows:[
+        {id:'spend', label:'إجمالي الإنفاق على المسؤولية المجتمعية', unit:'جنيه مصري'},
+        {id:'inits', label:'المبادرات المنفّذة', unit:'مبادرة'},
+        {id:'benef', label:'المستفيدون', unit:'فرد'},
+        {id:'vol', label:'ساعات التطوع من العاملين', unit:'ساعة'}
+      ]}
+    ],
+    more:{ title:'مبادرات المسؤولية المجتمعية في 2026',
+      intro:'سجّلوا كل مبادرة في سطر مستقل، على أن يساوي مجموع مبالغها إجمالي الإنفاق في القسم السابق.',
+      sum:{ field:'items', col:'amount', text:'مجموع مبالغ المبادرات', unit:'جنيه' },
+      fields:[
+        {id:'items', type:'table', wide:true, cols:[
+          {id:'name', label:'المبادرة', type:'textarea', w:'30%'},
+          {id:'area', label:'المجال', type:'select', options:['الصحة','التعليم والتدريب','الدعم الاجتماعي','البيئة','تمكين ذوي الإعاقة','أخرى'], w:'16%'},
+          {id:'to', label:'الجهة المستفيدة', type:'text', w:'20%'},
+          {id:'amount', label:'المبلغ (جنيه)', type:'number'},
+          {id:'people', label:'المستفيدون (فرد)', type:'number'}
+        ], minRows:3}
+      ]}
+  },
+
+  C08: { title:'مؤشرات تطوير الأعمال والتسويق',
+    kpi:[
+      {id:'k', type:'kpis', rows:[
+        {id:'offers', label:'العروض الفنية والمالية المقدَّمة', unit:'عرض'},
+        {id:'offersVal', label:'القيمة الإجمالية للعروض المقدَّمة', unitOpts:U_MONEY},
+        {id:'won', label:'العقود الجديدة التي أُرسيت على الشركة', unit:'عقد', notMore:'offers'},
+        {id:'wonVal', label:'القيمة الإجمالية للعقود الجديدة', unitOpts:U_MONEY, notMore:'offersVal'},
+        {id:'newClients', label:'العملاء الجدد', unit:'عميل'},
+        {id:'countries', label:'الدول التي قدّمنا فيها عروضًا', unit:'دولة'},
+        {id:'agreements', label:'الاتفاقيات ومذكرات التفاهم الموقعة', unit:'اتفاقية'},
+        {id:'events', label:'المعارض والمؤتمرات التي شاركت فيها الشركة', unit:'فعالية'}
+      ]}
+    ],
+    more:{ title:'الاتفاقيات والفرص الجارية',
+      fields:[
+        {id:'agr', label:'الاتفاقيات ومذكرات التفاهم الموقعة في 2026', type:'table', wide:true, cols:[
+          {id:'party', label:'الجهة', type:'text', w:'20%'},
+          {id:'kind', label:'النوع', type:'select', options:['اتفاقية تعاون','مذكرة تفاهم','عقد شراكة أو مساهمة','أخرى'], w:'16%'},
+          {id:'date', label:'تاريخ التوقيع', type:'date'},
+          {id:'subject', label:'الموضوع', type:'textarea', w:'26%'},
+          {id:'state', label:'الموقف', type:'select', options:['سارية','قيد التفعيل','تحوّلت إلى أعمال','انتهت'], w:'14%'}
+        ], minRows:1},
+        {id:'pipe', label:'أبرز الفرص الجارية في نهاية 2026', type:'table', wide:true, cols:[
+          {id:'client', label:'العميل', type:'text', w:'18%'},
+          {id:'country', label:'الدولة', type:'text', w:'11%'},
+          {id:'desc', label:'الموضوع', type:'textarea', w:'28%'},
+          {id:'value', label:'القيمة التقديرية', type:'number', w:'11%'},
+          {id:'cur', label:'العملة', type:'select', options:CURR, w:'12%'},
+          {id:'state', label:'الموقف', type:'select', options:STATE_OFFER, w:'15%'}
+        ], minRows:3}
+      ]}
+  },
+
+  C09: { title:'مؤشرات الشؤون القانونية والحوكمة',
+    kpi:[
+      {id:'k', type:'kpis', rows:[
+        {id:'contracts', label:'العقود التي راجعتها الإدارة أو صاغتها', unit:'عقد'},
+        {id:'casesOpen', label:'القضايا المنظورة في نهاية العام', unit:'قضية'},
+        {id:'casesWon', label:'القضايا المحسومة لصالح الشركة', unit:'قضية'},
+        {id:'casesLost', label:'القضايا المحسومة لغير صالح الشركة', unit:'قضية'},
+        {id:'claims', label:'قيمة المطالبات المحصَّلة للشركة', unitOpts:U_MONEY},
+        {id:'board', label:'اجتماعات مجلس الإدارة', unit:'اجتماع'},
+        {id:'committees', label:'اجتماعات لجان المجلس', unit:'اجتماع'},
+        {id:'policies', label:'اللوائح والسياسات المعتمدة أو المحدَّثة', unit:'لائحة'},
+        {id:'auditIn', label:'ملاحظات الجهات الرقابية الواردة', unit:'ملاحظة'},
+        {id:'auditClosed', label:'ملاحظات الجهات الرقابية التي سُوِّيت', unit:'ملاحظة', notMore:'auditIn'}
+      ]}
+    ]
+  }
+};
+
+/* any department Tariq adds to the units tab that is not listed above */
+var DEPT_FREE = { title:'مؤشرات أداء الإدارة', intro:'سجّلوا أهم مؤشرات الإدارة، كل مؤشر في سطر مستقل مع وحدته.',
+  kpi:[
+    {id:'free', type:'table', wide:true, cols:[
+      {id:'item', label:'المؤشر', type:'text', w:'28%'},
+      {id:'unit', label:'الوحدة', type:'select', options:U_VAL, w:'14%'},
+      {id:'y2025', label:'فعلي 2025', type:'number'},
+      {id:'y2026', label:'فعلي 2026', type:'number'},
+      {id:'t2027', label:'مستهدف 2027', type:'number'},
+      {id:'note', label:'ملاحظات', type:'text'}
+    ], minRows:5, rowName:'item', jump:['y2025','y2026']}
+  ]
+};
+
+var TYPE_NAMES = { A:'المشروعات', B:'خطوط الخدمة', C:'الإدارات' };
+
+/* =====================================================================
+   STATE
+   ===================================================================== */
+var S = { pw:'', name:'', admin:false, units:[], unit:null, version:0, status:'empty', answers:{}, dirty:false, saving:false, timer:null };
+var $ = function (id) { return document.getElementById(id); };
+var mock = /[?&]mock=1/.test(location.search);
+
+/* =====================================================================
+   SERVER
+   ===================================================================== */
+function api(action, body) {
+  var payload = Object.assign({ action: action, pw: S.pw, by: S.name }, body || {});
+  if (mock) return mockApi(payload);
+  return fetch(API_URL, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+    .then(function (r) { return r.json(); });
+}
+
+/* local stand-in for testing the page without the Google Script (?mock=1) */
+function mockApi(p) {
+  var db = JSON.parse(localStorage.getItem('mockdb') || '{"ans":{}}');
+  var done = function (x) { localStorage.setItem('mockdb', JSON.stringify(db)); return new Promise(function (r) { setTimeout(function () { r(x); }, 150); }); };
+  // mock sign-in: 'test' = admin (all units); 'a01a-0001' = A01 only; 'pair-0002' = B01 + C01 (one person, two units)
+  var codes = { 'a01a-0001':['A01'], 'pair-0002':['B01','C01'] };
+  var pw = String(p.pw || '').trim(), admin = pw === 'test', mine = codes[pw.toLowerCase().replace(/\s+/g, '')];
+  if (!admin && !mine) return done({ ok:false, error:'password' });
+  if (p.action !== 'units' && !admin && mine.indexOf(p.unitId) < 0) return done({ ok:false, error:'forbidden' });
+  var list = [['A01','A','شركة الشرق الأوسط لتكرير البترول «ميدور»','التشغيل والصيانة'],['A02','A','الشركة المصرية للتكرير (ERC)','التشغيل والصيانة'],['A10','A','موانئ الإسكندرية والدخيلة البترولية','الموانئ البحرية'],['B01','B','الدعم الفني','خطوط الخدمة'],['B03','B','خدمات التحول الرقمي','خطوط الخدمة'],['C01','C','الشؤون المالية','الإدارات'],['C02','C','الموارد البشرية','الإدارات'],['C04','C','الجودة','الإدارات'],['C07','C','المسؤولية المجتمعية','الإدارات'],['C08','C','تطوير الأعمال والتسويق','الإدارات'],['C10','C','المشتريات والمخازن','الإدارات']];
+  var codeOf = function (id) { for (var c in codes) if (codes[c].indexOf(id) >= 0) return c; return 'mock-' + id.toLowerCase(); };
+  db.rev = db.rev || {};   // latest «returned for correction» note per unit
+  var revOf = function (id) { var a = db.ans[id]; return a && a.status === 'returned' ? db.rev[id] || null : null; };
+  var unitList = function (withCode) { return list.filter(function (r) { return admin || mine.indexOf(r[0]) >= 0; }).map(function (r) { var a = db.ans[r[0]]; var u = { id:r[0], type:r[1], name:r[2], group:r[3], status:a ? a.status : 'empty', updatedAt:a ? a.at : '', updatedBy:a ? a.by : '', review:revOf(r[0]) }; if (withCode) u.code = codeOf(r[0]); return u; }); };
+  if (p.action === 'units') return done({ ok:true, admin:admin, period:'من 1 يناير إلى 31 ديسمبر 2026', units: unitList(admin) });
+  if (p.action === 'export') {
+    if (!admin) return done({ ok:false, error:'forbidden' });
+    var all = {};
+    Object.keys(db.ans).forEach(function (id) { var a = db.ans[id]; all[id] = { status:a.status, version:a.v, updatedAt:a.at, updatedBy:a.by, answers:a.answers, review:db.rev[id] || null }; });
+    return done({ ok:true, at:new Date().toISOString().slice(0,16).replace('T',' '), units:unitList(false), answers:all });
+  }
+  if (p.action === 'return') {
+    if (!admin) return done({ ok:false, error:'forbidden' });
+    var ra = db.ans[p.unitId], note = String(p.note || '').trim();
+    if (!note) return done({ ok:false, error:'no_note' });
+    if (!ra || (ra.status !== 'submitted' && ra.status !== 'returned')) return done({ ok:false, error:'not_submitted' });
+    ra.status = 'returned'; db.rev[p.unitId] = { note:note, by:p.by, at:new Date().toISOString().slice(0,16).replace('T',' ') };
+    return done({ ok:true, status:'returned', review:db.rev[p.unitId] });
+  }
+  if (p.action === 'load') { var a = db.ans[p.unitId]; return done(a ? { ok:true, status:a.status, version:a.v, answers:a.answers, updatedAt:a.at, updatedBy:a.by, review:revOf(p.unitId) } : { ok:true, status:'empty', version:0, answers:{} }); }
+  if (p.action === 'save') {
+    var cur = db.ans[p.unitId]; var v = cur ? cur.v : 0;
+    if (p.version !== v) return done({ ok:false, error:'conflict', version:v, updatedBy:cur.by, updatedAt:cur.at });
+    var st = p.submit ? 'submitted' : (cur && (cur.status === 'submitted' || cur.status === 'returned') ? cur.status : 'draft');
+    db.ans[p.unitId] = { v:v + 1, status:st, answers:p.answers, by:p.by, at:new Date().toISOString().slice(0,16).replace('T',' ') };
+    return done({ ok:true, version:v + 1, status:st, updatedAt:db.ans[p.unitId].at });
+  }
+  if (p.action === 'upload') return done({ ok:true, file:{ id:'f' + Date.now(), name:p.name, url:'#', size:Math.round(p.b64.length * .75) } });
+  return done({ ok:false, error:'unknown_action' });
+}
+
+var ERR = {
+  password:'رمز الدخول غير صحيح. تحقّقوا منه في رسالة الدعوة، ثم أعيدوا كتابته.',
+  forbidden:'لا يفتح رمز الدخول هذا نموذج هذا المشروع أو هذه الإدارة.',
+  locked:'أُوقِف الدخول مؤقتًا بعد محاولات خاطئة متكررة. أعيدوا المحاولة بعد عشر دقائق.',
+  conflict:'', too_long:'تجاوزت الإجابات الحد المسموح به للحفظ؛ اختصروا بعض الإجابات الطويلة.',
+  file_too_big:'يتجاوز حجم الملف ' + MAX_FILE_MB + ' ميجابايت.', empty_file:'الملف فارغ.',
+  no_note:'اكتبوا ملاحظة توضّح ما يحتاج إلى تصحيح.', not_submitted:'لا يُعاد للتصحيح إلا نموذج أُرسل نهائيًا. حدّثوا الصفحة وأعيدوا المحاولة.',
+  unknown_unit:'لم نجد هذا المشروع أو هذه الإدارة في القائمة.', server:'تعذّر الحفظ لخطأ في الخادم.', network:'تعذّر الاتصال بالخادم. تحقّقوا من اتصالكم بالإنترنت ثم أعيدوا المحاولة.'
+};
+function errText(r) { return ERR[r && r.error] || ERR.server; }
+
+/* =====================================================================
+   VIEWS
+   ===================================================================== */
+function show(view) {
+  ['vLogin','vUnits','vForm'].forEach(function (v) { $(v).classList.toggle('hidden', v !== view); });
+  $('who').innerHTML = S.name && view !== 'vLogin' ? esc(S.name) + ' · <button class="linkbtn" id="btnOut">تسجيل الخروج</button>' : '';
+  var o = $('btnOut'); if (o) o.onclick = logout;
+  window.scrollTo(0, 0);
+}
+
+function logout() {
+  if (S.dirty && !confirm('لديكم تعديلات لم تُحفظ بعد. هل تريدون الخروج رغم ذلك؟')) return;
+  sessionStorage.removeItem('q27'); S.pw = ''; S.admin = false; S.admFilter = ''; S.units = []; $('inPw').value = ''; stopTimer(); S.dirty = false; show('vLogin');
+}
+
+function login() {
+  var name = $('inName').value.trim(), pw = $('inPw').value.trim();
+  $('loginMsg').innerHTML = '';
+  $('inName').classList.toggle('bad', !name); $('inPw').classList.toggle('bad', !pw);
+  if (!name || !pw) return;
+  S.name = name; S.pw = pw;
+  $('btnLogin').disabled = true;
+  loadUnits().then(function (ok) {
+    $('btnLogin').disabled = false;
+    if (!ok) return;
+    sessionStorage.setItem('q27', JSON.stringify({ name:name, pw:pw }));
+    // a code that opens a single unit goes straight to its form
+    if (!S.admin && S.units.length === 1 && FORMS[S.units[0].type]) openUnit(S.units[0].id);
+  });
+}
+
+function loadUnits() {
+  return api('units').then(function (r) {
+    if (!r.ok) { $('loginMsg').innerHTML = '<div class="msg err">' + errText(r) + '</div>'; show('vLogin'); return false; }
+    S.units = r.units; S.admin = !!r.admin;
+    $('periodLine').textContent = 'فترة البيانات: ' + (r.period || 'عام 2026') + '. يمكنكم حفظ إجاباتكم مسودةً والعودة لاحقًا لإكمالها.'
+      + (S.admin ? ' (دخلتم بصلاحية المسؤول؛ لذا تظهر لكم جميع المشروعات وخطوط الخدمة والإدارات.)' : '');
+    renderUnits(); show('vUnits'); return true;
+  }).catch(function () { $('loginMsg').innerHTML = '<div class="msg err">' + ERR.network + '</div>'; show('vLogin'); return false; });
+}
+
+function renderUnits() {
+  $('adminBox').innerHTML = '';
+  if (S.admin) { $('unitList').innerHTML = ''; renderAdmin(); return; }
+  var groups = {};
+  S.units.forEach(function (u) { (groups[u.group] = groups[u.group] || []).push(u); });
+  var html = '';
+  Object.keys(groups).forEach(function (g) {
+    html += '<div class="group">' + esc(g) + '</div><div class="units">';
+    groups[g].forEach(function (u) {
+      var ready = !!FORMS[u.type];
+      var chip = !ready ? '<span class="chip">يُتاح قريبًا</span>'
+        : u.status === 'returned' ? '<span class="chip returned">أُعيد للتصحيح — يُرجى المراجعة وإعادة الإرسال</span>'
+        : u.status === 'submitted' ? '<span class="chip submitted">أُرسل · ' + esc(u.updatedAt) + '</span>'
+        : u.status === 'draft' ? '<span class="chip draft">مسودة · ' + esc(u.updatedBy) + ' · ' + esc(u.updatedAt) + '</span>'
+        : '<span class="chip">لم يبدأ بعد</span>';
+      html += '<button class="unit" data-id="' + esc(u.id) + '"' + (ready ? '' : ' disabled') + '><span class="n">' + esc(u.name) + '</span>' + chip + '</button>';
+    });
+    html += '</div>';
+  });
+  $('unitList').innerHTML = html;
+  [].forEach.call(document.querySelectorAll('.unit'), function (b) { b.onclick = function () { openUnit(b.getAttribute('data-id')); }; });
+}
+
+function openUnit(id) {
+  var u = S.units.filter(function (x) { return x.id === id; })[0];
+  api('load', { unitId:id }).then(function (r) {
+    if (!r.ok) { alert(errText(r)); return; }
+    S.unit = u; S.version = r.version; S.status = r.status; S.answers = r.answers || {}; S.review = r.review || null;
+    var local = readLocal(id);
+    if (local && local.baseVersion === r.version && local.changed) {
+      if (confirm('وجدنا على هذا الجهاز تعديلات لم تُحفظ بعد. هل تريدون استعادتها؟')) { S.answers = local.answers; S.dirty = true; }
+      else clearLocal(id);
+    }
+    renderForm(); show('vForm'); updateState(); startTimer();
+  }).catch(function () { alert(ERR.network); });
+}
+
+/* =====================================================================
+   FORM RENDERING
+   ===================================================================== */
+function formSections(unit) {
+  var F = FORMS[unit.type];
+  return (F.build ? F.build(unit) : F.sections).concat(SHOW_MINISTER_BLOCK ? [SECTION_D] : []);
+}
+function sectionsFor() {
+  if (S.secsFor !== S.unit.id) {   // form C builds its sections per department, so cache per unit
+    S.secs = formSections(S.unit);
+    S.secsFor = S.unit.id;
+  }
+  return S.secs;
+}
+
+function renderForm() {
+  var secs = sectionsFor();
+  var nav = '<div class="head">' + esc(S.unit.name) + '</div>';
+  var body = '';
+  secs.forEach(function (sec, i) {
+    var k = sec.directives ? 'د' : String(i + 1);
+    nav += '<a href="#' + sec.id + '" data-sec="' + sec.id + '"><span class="k">' + k + '</span><span>' + esc(sec.title) + '</span></a>';
+    body += '<section class="sec" id="' + sec.id + '"><h3>' + k + '. ' + esc(sec.title) + '</h3>';
+    if (sec.intro) body += '<p class="muted intro">' + esc(sec.intro) + '</p>';
+    if (sec.asof) body += '<div class="asof"><span>البيانات حتى تاريخ<span style="color:var(--red)">*</span></span><input type="date" data-k="' + sec.id + '.asof"></div>';
+    if (sec.directives) body += directivesHtml(sec);
+    else body += '<div class="grid">' + sec.fields.map(function (f) { return fieldHtml(sec.id, f); }).join('') + '</div>';
+    if (sec.calc === 'maint') body += '<div class="calc" id="calcMaint"></div>';
+    if (sec.calc === 'cards') body += '<div class="calc" id="calcCards"></div>';
+    if (sec.sum) body += '<div class="calc" data-sum="' + sec.id + '"></div>';
+    body += '</section>';
+  });
+  $('nav').innerHTML = nav;
+  $('formBody').innerHTML = '<div id="revBox"></div><p class="muted" style="margin:0 0 12px">' + esc(FORMS[S.unit.type].title) + ' — الحقول المعلَّمة بـ <span style="color:var(--red)">*</span> مطلوبة عند الإرسال النهائي فقط؛ ويمكنكم حفظ المسودة في أي وقت.</p>' + body;
+  fillValues();
+  bindInputs();
+  refreshCalc(); refreshNav(); renderReview();
+}
+
+/* «أُعيد للتصحيح» (11b-7): the unit sees the admin's note on top of its form until it sends again;
+   the admin sees a «return for correction» bar on a submitted form, or the note it sent on a returned one. */
+function renderReview() {
+  var box = $('revBox'); if (!box) return;
+  var rv = S.status === 'returned' ? S.review : null, h = '';
+  if (rv) {
+    h = '<div class="ret" id="retNote"><b class="t">أُعيد هذا النموذج إليكم للتصحيح</b>' +
+      '<div class="small">من: ' + esc(rv.by || 'فريق إعداد التقرير') + (rv.at ? ' · ' + esc(rv.at) : '') + '</div>' +
+      '<div class="note">' + esc(rv.note) + '</div>' +
+      '<div class="small">' + (S.admin ? 'يرى الفريق هذه الملاحظة أعلى النموذج حتى يعيد إرساله.' : 'صحّحوا ما ورد في الملاحظة، ثم اضغطوا «إرسال نهائي» لإعادة إرسال النموذج. ويبقى النموذج «مُعادًا للتصحيح» إلى أن تعيدوا إرساله.') + '</div>' +
+      (S.admin ? '<div class="row" style="margin-top:8px"><button class="btn ghost sm" id="btnRet">تعديل الملاحظة</button></div>' : '') + '</div>';
+  } else if (S.admin && S.status === 'submitted') {
+    h = '<div class="admrev"><span>مراجعة المسؤول: إن وجدتم في هذا النموذج أخطاء أو نواقص، فأعيدوه إلى الفريق مع ملاحظة توضّح المطلوب تصحيحه.</span>' +
+      '<button class="btn ghost sm" id="btnRet">إعادة للتصحيح</button></div>';
+  }
+  box.innerHTML = h;
+  var b = $('btnRet');
+  if (b) b.onclick = function () { returnDialog(S.unit, function () { renderReview(); updateState(); }); };
+}
+
+function returnDialog(u, after) {
+  var again = u.status === 'returned' || (S.unit === u && S.status === 'returned');
+  var old = again ? (S.unit === u && S.review ? S.review.note : u.review ? u.review.note : '') : '';
+  modal('<h2>' + (again ? 'تعديل ملاحظة الإعادة للتصحيح' : 'إعادة النموذج للتصحيح') + '</h2>' +
+    '<p class="muted">«' + esc(u.name) + '» — يعود النموذج إلى فريقه بحالة «أُعيد للتصحيح»، وتظهر ملاحظتكم أعلاه حتى يعيدوا إرساله. ولا تتغير الإجابات المحفوظة.</p>' +
+    '<label class="f" for="retTxt">ما المطلوب تصحيحه؟<span class="req">*</span></label>' +
+    '<textarea id="retTxt" style="min-height:110px" placeholder="مثال: لا يطابق عدد العاملين كشوف الموارد البشرية؛ يُرجى مراجعته وإرفاق الكشف."></textarea>' +
+    '<div class="help">لا يرى الفريق الملاحظة إلا عند فتح النموذج؛ لذا يُستحسن إخطارهم أيضًا بالبريد الإلكتروني أو بالهاتف.</div>' +
+    '<div id="retMsg"></div><div class="row"><button class="btn" id="retGo">' + (again ? 'حفظ الملاحظة' : 'إعادة للتصحيح') + '</button><button class="btn ghost" id="retNo">إلغاء</button></div>');
+  $('retTxt').value = old;
+  $('retNo').onclick = closeModal;
+  $('retGo').onclick = function () {
+    var note = $('retTxt').value.trim();
+    $('retTxt').classList.toggle('bad', !note);
+    if (!note) { $('retMsg').innerHTML = '<div class="msg err">' + ERR.no_note + '</div>'; return; }
+    $('retGo').disabled = true;
+    api('return', { unitId:u.id, note:note }).then(function (r) {
+      $('retGo').disabled = false;
+      if (!r.ok) { $('retMsg').innerHTML = '<div class="msg err">' + errText(r) + '</div>'; return; }
+      u.status = 'returned'; u.review = r.review;
+      if (S.unit && S.unit.id === u.id) { S.status = 'returned'; S.review = r.review; }
+      closeModal();
+      if (after) after(r);
+    }, function () { $('retGo').disabled = false; $('retMsg').innerHTML = '<div class="msg err">' + ERR.network + '</div>'; });
+  };
+}
+
+function fieldHtml(secId, f) {
+  var key = secId + '.' + f.id;
+  var lab = f.label ? '<label class="f" for="' + domId(key) + '">' + esc(f.label) + (f.req ? '<span class="req">*</span>' : '') + '</label>' : '';
+  var help = f.help ? '<div class="help">' + esc(f.help) + '</div>' : '';
+  var cls = f.wide || f.type === 'textarea' || f.type === 'table' || f.type === 'cards' || f.type === 'files' || f.type === 'kpis' ? ' class="wide"' : '';
+  var input = '';
+  if (f.type === 'table') return '<div' + cls + '>' + lab + '<div class="tblwrap"><table class="rep" data-table="' + key + '"></table></div><button type="button" class="btn ghost sm addrow" data-add="' + key + '">+ إضافة سطر</button>' + help + '</div>';
+  if (f.type === 'cards') return '<div' + cls + '>' + lab + '<div data-cards="' + key + '"></div><button type="button" class="btn ghost sm addrow" data-addcard="' + key + '">' + esc(f.add || '+ إضافة') + '</button>' + help + '</div>';
+  if (f.type === 'kpis') return '<div' + cls + '>' + lab + '<div class="tblwrap"><table class="rep kpi">' + kpisHtml(key, f) + '</table></div>' + help + '</div>';
+  if (f.type === 'files') return '<div' + cls + '>' + lab + '<input type="file" multiple data-files="' + key + '"><div class="files" id="' + domId(key) + '_list"></div>' + help + '</div>';
+  if (f.type === 'textarea') input = '<textarea id="' + domId(key) + '" data-k="' + key + '"></textarea>';
+  else if (f.type === 'select') input = selectHtml(domId(key), key, f.options);
+  else if (f.type === 'number') input = '<div class="pair"><input type="text" inputmode="decimal" class="num" id="' + domId(key) + '" data-k="' + key + '" data-num="1"><input type="text" value="' + esc(f.units || '') + '" disabled title="الوحدة"></div>';
+  else if (f.type === 'measure') input = '<div class="pair"><input type="text" inputmode="decimal" class="num" id="' + domId(key) + '" data-k="' + key + '.v" data-num="1">' + selectHtml('', key + '.u', f.options) + '</div>';
+  else if (f.type === 'money') input = '<div class="pair"><input type="text" inputmode="decimal" class="num" id="' + domId(key) + '" data-k="' + key + '.v" data-num="1">' + selectHtml('', key + '.u', CURR) + '</div>';
+  else input = '<input type="' + (f.type === 'tel' || f.type === 'email' || f.type === 'date' ? f.type : 'text') + '" id="' + domId(key) + '" data-k="' + key + '"' + (f.type === 'tel' || f.type === 'email' ? ' dir="ltr" style="text-align:right"' : '') + '>';
+  return '<div' + cls + '>' + lab + input + help + '</div>';
+}
+
+function selectHtml(id, key, opts, ph) {
+  return '<select' + (id ? ' id="' + id + '"' : '') + ' data-k="' + key + '"><option value="">' + esc(ph || '— يُرجى الاختيار —') + '</option>' +
+    opts.map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('') + '</select>';
+}
+
+/* fixed KPI table: one row per measure, one column per year (form C) */
+var KPI_COLS = [{id:'y2025', label:'فعلي 2025', type:'number'}, {id:'y2026', label:'فعلي 2026', type:'number'}, {id:'t2027', label:'مستهدف 2027', type:'number'}];
+function kpisHtml(key, f) {
+  var cols = f.cols || KPI_COLS, std = !f.cols, span = 1 + (f.noUnit ? 0 : 1) + cols.length + (std ? 2 : 0);
+  var h = '<thead><tr><th style="width:' + (std ? '28' : '34') + '%">البند</th>' + (f.noUnit ? '' : '<th style="width:14%">الوحدة</th>') +
+    cols.map(function (c) { return '<th>' + esc(c.label) + '</th>'; }).join('') +
+    (std ? '<th title="حساب تلقائي: الفرق بين 2026 و2025">التغيّر</th><th>ملاحظات</th>' : '') + '</tr></thead><tbody>';
+  f.rows.forEach(function (r) {
+    if (r.head) { h += '<tr class="kh"><td colspan="' + span + '">' + esc(r.head) + '</td></tr>'; return; }
+    var k = key + '.' + r.id;
+    h += '<tr><td class="kl">' + esc(r.label) + (r.help ? '<div class="help">' + esc(r.help) + '</div>' : '') + '</td>';
+    if (!f.noUnit) h += '<td>' + (r.unitOpts ? selectHtml('', k + '.u', r.unitOpts, '— الوحدة —') : '<span class="ku">' + esc(r.unit || '') + '</span>') + '</td>';
+    h += cols.map(function (c) { return '<td>' + cellHtml(k + '.' + c.id, c) + '</td>'; }).join('');
+    if (std) h += '<td class="kd" data-kd="' + k + '"' + (r.unit === '%' ? ' data-pts="1"' : '') + '></td><td><input type="text" data-k="' + k + '.note"></td>';
+    h += '</tr>';
+  });
+  return h + '</tbody>';
+}
+
+function cellHtml(k, c) {
+  if (c.type === 'select') return selectHtml('', k, c.options);
+  if (c.type === 'textarea') return '<textarea data-k="' + k + '"></textarea>';
+  if (c.type === 'number') return '<input type="text" inputmode="decimal" class="num" data-k="' + k + '" data-num="1">';
+  return '<input type="' + (c.type === 'date' ? 'date' : 'text') + '" data-k="' + k + '">';
+}
+
+function directivesHtml(sec) {
+  return DIRECTIVES.map(function (d, i) {
+    var b = sec.id + '.d' + (i + 1);
+    return '<div class="dir"><div class="t"><span>' + (i + 1) + '.</span>' + esc(d) + '</div>' +
+      '<div class="grid"><div><label class="f">هل يخص موقعكم؟<span class="req">*</span></label>' + selectHtml('', b + '.rel', ['نعم','لا']) + '</div><div></div>' +
+      '<div class="wide"><label class="f">ما الذي أنجزتموه في 2026؟</label><textarea data-k="' + b + '.done"></textarea></div>' +
+      '<div><label class="f">الرقم الذي يثبت الإنجاز</label><div class="pair"><input type="text" inputmode="decimal" class="num" data-k="' + b + '.val" data-num="1">' + selectHtml('', b + '.unit', U_VAL) + '</div></div>' +
+      '<div><label class="f">دليل (اختياري)</label><input type="file" multiple data-files="' + b + '.files"><div class="files" id="' + domId(b + '.files') + '_list"></div></div>' +
+      '</div></div>';
+  }).join('');
+}
+
+/* repeating tables */
+function tableDef(key) {
+  var p = key.split('.'); var secs = sectionsFor();
+  var sec = secs.filter(function (s) { return s.id === p[0]; })[0];
+  return sec.fields.filter(function (f) { return f.id === p[1]; })[0];
+}
+function renderTable(key) {
+  var f = tableDef(key); var rows = getVal(key) || [];
+  while (rows.length < (f.minRows || 1)) rows.push({});
+  setVal(key, rows, true);
+  var h = '<thead><tr>' + f.cols.map(function (c) { return '<th' + (c.w ? ' style="width:' + c.w + '"' : '') + '>' + esc(c.label) + '</th>'; }).join('') + '<th class="x"></th></tr></thead><tbody>';
+  rows.forEach(function (r, i) {
+    h += '<tr>' + f.cols.map(function (c) {
+      return '<td>' + cellHtml(key + '.' + i + '.' + c.id, c) + '</td>';
+    }).join('') + '<td class="x"><button type="button" class="xbtn" title="حذف السطر" data-del="' + key + '" data-i="' + i + '">×</button></td></tr>';
+  });
+  var t = document.querySelector('[data-table="' + key + '"]');
+  t.innerHTML = h + '</tbody>';
+  fillValues(t); bindInputs(t);
+  [].forEach.call(t.querySelectorAll('[data-del]'), function (b) {
+    b.onclick = function () {
+      var rows2 = getVal(key) || []; rows2.splice(+b.getAttribute('data-i'), 1); setVal(key, rows2); renderTable(key);
+    };
+  });
+}
+
+/* repeating cards (one card per client project) */
+function renderCards(key) {
+  var f = tableDef(key); var rows = getVal(key) || [];
+  while (rows.length < (f.minRows || 1)) rows.push({});
+  setVal(key, rows, true);
+  var box = document.querySelector('[data-cards="' + key + '"]');
+  box.innerHTML = rows.map(function (r, i) {
+    return '<div class="pcard" data-card="' + key + '.' + i + '"><div class="ch"><b>' + esc(f.item || '') + ' ' + (i + 1) + '</b><span class="sum"></span>' +
+      '<button type="button" class="xbtn" data-cdel="' + key + '" data-i="' + i + '">حذف</button></div>' +
+      '<div class="grid">' + f.fields.map(function (c) { return fieldHtml(key + '.' + i, c); }).join('') + '</div></div>';
+  }).join('');
+  fillValues(box); bindInputs(box); refreshCards();
+  [].forEach.call(box.querySelectorAll('[data-cdel]'), function (b) {
+    b.onclick = function () {
+      var rows2 = getVal(key) || []; var i = +b.getAttribute('data-i');
+      if (hasData(rows2[i]) && !confirm('هل تريدون حذف «' + (f.item || '') + ' ' + (i + 1) + '» وكل ما أُدخل فيه؟')) return;
+      rows2.splice(i, 1); setVal(key, rows2); renderCards(key); refreshCalc(); refreshNav();
+    };
+  });
+}
+function refreshCards() {
+  [].forEach.call(document.querySelectorAll('[data-card]'), function (c) {
+    var r = getVal(c.getAttribute('data-card')) || {};
+    c.querySelector('.sum').textContent = [r.client, r.name, r.status].filter(function (x) { return x; }).join(' — ');
+  });
+}
+
+/* files */
+function renderFiles(key) {
+  var list = getVal(key) || [];
+  var el = $(domId(key) + '_list'); if (!el) return;
+  el.innerHTML = list.map(function (f, i) {
+    return '<div class="file"><span class="nm">📎 ' + esc(f.name) + '</span><span class="small">' + Math.max(1, Math.round(f.size / 1024)) + ' كيلوبايت</span><button type="button" class="xbtn" data-fdel="' + key + '" data-i="' + i + '" title="إزالة">×</button></div>';
+  }).join('');
+  [].forEach.call(el.querySelectorAll('[data-fdel]'), function (b) {
+    b.onclick = function () { var l = getVal(key) || []; l.splice(+b.getAttribute('data-i'), 1); setVal(key, l); renderFiles(key); };
+  });
+}
+
+function uploadFiles(key, input) {
+  var files = [].slice.call(input.files); input.value = '';
+  var el = $(domId(key) + '_list');
+  files.forEach(function (file) {
+    var row = document.createElement('div'); row.className = 'file up'; row.textContent = '⏳ جارٍ رفع ' + file.name + '…'; el.appendChild(row);
+    if (file.size > MAX_FILE_MB * 1048576) { row.className = 'file err'; row.textContent = file.name + ' — ' + ERR.file_too_big; return; }
+    var rd = new FileReader();
+    rd.onload = function () {
+      var b64 = String(rd.result).split(',')[1] || '';
+      api('upload', { unitId:S.unit.id, name:file.name, mime:file.type || 'application/octet-stream', b64:b64 }).then(function (r) {
+        if (!r.ok) { row.className = 'file err'; row.textContent = file.name + ' — ' + errText(r); return; }
+        var l = getVal(key) || []; l.push(r.file); setVal(key, l); renderFiles(key);
+        saveNow(false, true);   // keep the link to the uploaded file even if the page is closed now
+      }).catch(function () { row.className = 'file err'; row.textContent = file.name + ' — ' + ERR.network; });
+    };
+    rd.readAsDataURL(file);
+  });
+}
+
+/* values */
+function getVal(key) {
+  var o = S.answers, p = key.split('.');
+  for (var i = 0; i < p.length; i++) { if (o == null) return undefined; o = o[p[i]]; }
+  return o;
+}
+function setVal(key, v, quiet) {
+  var o = S.answers, p = key.split('.');
+  for (var i = 0; i < p.length - 1; i++) {
+    if (o[p[i]] == null || typeof o[p[i]] !== 'object') o[p[i]] = /^\d+$/.test(p[i + 1]) ? [] : {};
+    o = o[p[i]];
+  }
+  o[p[p.length - 1]] = v;
+  if (!quiet) markDirty();
+}
+function fillValues(root) {
+  root = root || $('formBody');
+  [].forEach.call(root.querySelectorAll('[data-k]'), function (el) { var v = getVal(el.getAttribute('data-k')); el.value = v == null ? '' : v; });
+  if (root === $('formBody')) {
+    [].forEach.call(root.querySelectorAll('[data-table]'), function (t) { renderTable(t.getAttribute('data-table')); });
+    [].forEach.call(root.querySelectorAll('[data-cards]'), function (t) { renderCards(t.getAttribute('data-cards')); });
+    [].forEach.call(root.querySelectorAll('[data-files]'), function (i) { renderFiles(i.getAttribute('data-files')); });
+  }
+}
+function bindInputs(root) {
+  root = root || $('formBody');
+  [].forEach.call(root.querySelectorAll('[data-k]'), function (el) {
+    el.oninput = el.onchange = function () {
+      if (el.getAttribute('data-num')) {
+        var clean = toLatin(el.value).replace(/[^\d.,\-]/g, '').replace(/,/g, '');
+        if (clean !== el.value) el.value = clean;
+      }
+      el.classList.remove('bad'); el.classList.remove('warnf');
+      setVal(el.getAttribute('data-k'), el.value);
+      refreshCalc(); refreshNav();
+    };
+  });
+  if (root === $('formBody')) {
+    [].forEach.call(root.querySelectorAll('[data-add]'), function (b) {
+      b.onclick = function () { var k = b.getAttribute('data-add'); var r = getVal(k) || []; r.push({}); setVal(k, r); renderTable(k); };
+    });
+    [].forEach.call(root.querySelectorAll('[data-addcard]'), function (b) {
+      b.onclick = function () {
+        var k = b.getAttribute('data-addcard'); var r = getVal(k) || []; r.push({}); setVal(k, r); renderCards(k); refreshCalc();
+        var cards = document.querySelectorAll('[data-cards="' + k + '"] .pcard'); var last = cards[cards.length - 1];
+        if (last) { last.scrollIntoView({ block:'start' }); var first = last.querySelector('[data-k]'); if (first) first.focus(); }
+      };
+    });
+    [].forEach.call(root.querySelectorAll('[data-files]'), function (i) { i.onchange = function () { uploadFiles(i.getAttribute('data-files'), i); }; });
+  }
+}
+
+function refreshCalc() {
+  refreshCards();
+  // KPI tables: change 2026 vs 2025 (percent; percentage points for % rows)
+  [].forEach.call(document.querySelectorAll('[data-kd]'), function (td) {
+    var pts = !!td.getAttribute('data-pts'), d = kpiDelta(getVal(td.getAttribute('data-kd')), pts);
+    td.innerHTML = d ? '<bdi dir="ltr">' + d + '</bdi>' + (pts ? ' نقطة' : '') : '';
+  });
+  // table totals (e.g. CSR initiatives)
+  [].forEach.call(document.querySelectorAll('[data-sum]'), function (el) {
+    var sec = sectionsFor().filter(function (x) { return x.id === el.getAttribute('data-sum'); })[0], m = sec.sum;
+    var tot = 0, n = 0;
+    (getVal(sec.id + '.' + m.field) || []).forEach(function (row) { var v = parseFloat(row && row[m.col]); if (!isNaN(v)) { tot += v; n++; } });
+    el.innerHTML = n ? 'حساب تلقائي — ' + esc(m.text) + ': <b>' + tot.toLocaleString('en') + '</b> ' + esc(m.unit) : '';
+  });
+  var ec = $('calcCards');
+  if (ec) {
+    var list = (getVal('s2.projects') || []).filter(function (r) { return r && (r.client || r.name); });
+    var cnt = function (st) { return list.filter(function (r) { return r.status === st; }).length; };
+    ec.innerHTML = list.length ? 'حساب تلقائي — عدد المشروعات: <b>' + list.length + '</b> · مكتمل: <b>' + cnt('مكتمل') + '</b> · جارٍ: <b>' + cnt('جارٍ') + '</b>' : '';
+  }
+  var el = $('calcMaint'); if (!el) return;
+  var n = function (k) { var v = parseFloat(getVal('s3.' + k)); return isNaN(v) ? null : v; };
+  var parts = [];
+  if (n('woPlan') && n('woDone') != null) parts.push('نسبة تنفيذ أوامر العمل: <b>' + (100 * n('woDone') / n('woPlan')).toFixed(1) + '%</b>');
+  var eq = ['eqStatic','eqRot','eqOther'].map(n).filter(function (x) { return x != null; });
+  if (eq.length) parts.push('إجمالي المعدات: <b>' + eq.reduce(function (a, b) { return a + b; }, 0).toLocaleString('en') + '</b> معدة');
+  el.innerHTML = parts.length ? 'حساب تلقائي — ' + parts.join(' · ') : '';
+}
+
+// change 2026 vs 2025 for one KPI row: "+12%" (or "+1.5" percentage points for % rows); '' when it can't be worked out
+function kpiDelta(r, pts) {
+  r = r || {};
+  var a = parseFloat(r.y2025), b = parseFloat(r.y2026);
+  if (isNaN(a) || isNaN(b)) return '';
+  if (pts) return signed(+(b - a).toFixed(1));
+  return a !== 0 ? signed(Math.round(100 * (b - a) / Math.abs(a))) + '%' : '';
+}
+
+function refreshNav() {
+  sectionsFor().forEach(function (sec) {
+    var a = document.querySelector('.nav a[data-sec="' + sec.id + '"]'); if (!a) return;
+    a.classList.toggle('done', hasData(S.answers[sec.id]));
+  });
+}
+function hasData(o) {
+  if (o == null || o === '') return false;
+  if (typeof o !== 'object') return true;
+  for (var k in o) if (k !== 'asof' && hasData(o[k])) return true;
+  return false;
+}
+
+/* =====================================================================
+   SAVE / SUBMIT
+   ===================================================================== */
+function markDirty() { S.dirty = true; writeLocal(); updateState(); }
+
+function writeLocal() { try { localStorage.setItem('q27_' + S.unit.id, JSON.stringify({ baseVersion:S.version, changed:true, answers:S.answers })); } catch (e) {} }
+function readLocal(id) { try { return JSON.parse(localStorage.getItem('q27_' + id) || 'null'); } catch (e) { return null; } }
+function clearLocal(id) { localStorage.removeItem('q27_' + id); }
+
+function updateState(text, cls) {
+  var st = S.status === 'submitted' ? 'أُرسل نهائيًا (يمكنكم التعديل وإعادة الإرسال)'
+    : S.status === 'returned' ? 'أُعيد للتصحيح — صحّحوا البيانات ثم أعيدوا الإرسال النهائي' : S.status === 'draft' ? 'مسودة محفوظة' : 'لم يُحفظ بعد';
+  $('saveState').innerHTML = text ? '<span style="color:' + (cls === 'err' ? 'var(--red)' : 'var(--ink-2)') + '">' + text + '</span>'
+    : (S.dirty ? 'تعديلات لم تُرسَل إلى الخادم بعد — محفوظة مؤقتًا على هذا الجهاز' : st);
+}
+
+function saveNow(submit, quiet) {
+  if (S.saving) return Promise.resolve(false);
+  if (!submit && !S.dirty && quiet) return Promise.resolve(true);
+  S.saving = true; updateState('جارٍ الحفظ…');
+  $('btnSave').disabled = $('btnSubmit').disabled = true;
+  return api('save', { unitId:S.unit.id, version:S.version, answers:S.answers, submit:!!submit }).then(function (r) {
+    S.saving = false; $('btnSave').disabled = $('btnSubmit').disabled = false;
+    if (r.ok) {
+      var wasReturned = S.status === 'returned';
+      S.version = r.version; S.status = r.status; S.dirty = false; clearLocal(S.unit.id);
+      var u = S.unit; u.status = r.status; u.updatedAt = r.updatedAt; u.updatedBy = S.name;
+      if (wasReturned && r.status !== 'returned') { S.review = null; u.review = null; renderReview(); }
+      updateState((submit ? 'أُرسل نهائيًا — ' : r.status === 'submitted' ? 'حُفظت التعديلات (النموذج مُرسَل) — '
+        : r.status === 'returned' ? 'حُفظت التعديلات، ولم يُعَد إرسال النموذج بعد — ' : 'حُفظت المسودة — ') + r.updatedAt);
+      return true;
+    }
+    if (r.error === 'conflict') { conflict(r); return false; }
+    updateState(errText(r), 'err'); return false;
+  }).catch(function () {
+    S.saving = false; $('btnSave').disabled = $('btnSubmit').disabled = false;
+    updateState(ERR.network + ' إجاباتكم محفوظة مؤقتًا على هذا الجهاز.', 'err'); return false;
+  });
+}
+
+function conflict(r) {
+  modal('<h2>عدّل زميل آخر هذا النموذج</h2><p class="muted">حفظ <b>' + esc(r.updatedBy || 'مستخدم آخر') + '</b> نسخة أحدث في ' + esc(r.updatedAt || '') +
+    '. فماذا تريدون؟</p><div class="row"><button class="btn" id="cfLoad">اعتماد نسخته (تُلغى تعديلاتكم)</button><button class="btn ghost" id="cfMine">اعتماد نسختكم بدلًا منها</button></div>');
+  $('cfLoad').onclick = function () { closeModal(); clearLocal(S.unit.id); S.dirty = false; openUnit(S.unit.id); };
+  $('cfMine').onclick = function () { closeModal(); S.version = r.version; saveNow(false); };
+}
+
+function validate() {
+  var missing = [];
+  sectionsFor().forEach(function (sec, i) {
+    var k = sec.directives ? 'د' : String(i + 1);
+    if (sec.asof && !getVal(sec.id + '.asof') && hasData(S.answers[sec.id])) missing.push({ key:sec.id + '.asof', text:k + '. ' + sec.title + ': تاريخ البيانات' });
+    if (sec.directives) DIRECTIVES.forEach(function (d, j) {
+      var key = sec.id + '.d' + (j + 1) + '.rel';
+      if (!getVal(key)) missing.push({ key:key, text:'د. التوجيه ' + (j + 1) + ': هل يخص موقعكم؟' });
+    });
+    else sec.fields.forEach(function (f) {
+      if (f.type === 'cards') {
+        (getVal(sec.id + '.' + f.id) || [{}]).forEach(function (row, n) {
+          if (n > 0 && !hasData(row)) return;   // empty extra cards are ignored
+          f.fields.forEach(function (c) {
+            var key = sec.id + '.' + f.id + '.' + n + '.' + c.id + (c.type === 'money' || c.type === 'measure' ? '.v' : '');
+            if (c.req && !String(getVal(key) || '').trim()) missing.push({ key:key, text:k + '. ' + (f.item || '') + ' ' + (n + 1) + ': ' + c.label });
+          });
+        });
+        return;
+      }
+      if (!f.req) return;
+      var key = sec.id + '.' + f.id + (f.type === 'money' || f.type === 'measure' ? '.v' : '');
+      if (!String(getVal(key) || '').trim()) missing.push({ key:key, text:k + '. ' + f.label });
+    });
+  });
+  return missing;
+}
+
+/* =====================================================================
+   SOFT CHECKS (11b-6) — numbers that look wrong but may be right. Listed at final submit; the person
+   fixes them or sends anyway (the list is then kept with the sign-off and shows in the Excel file).
+   The rules sit on the fields themselves, so a new field only needs the marker:
+     notMore:'id'  this number should not be larger than that one. On a plain field 'id' = same section and
+                   's1.staff' = another section; on a table column / card field = same row / card;
+                   on a KPI row = the same year column of that row.
+     max:100       upper limit (KPI rows with unit '%' get it automatically)
+     jump:[a,b]    on a table: flag a row whose b moved more than JUMP_PCT % from a (KPI tables: always, 2025→2026)
+     sumTo:{rows,row,label}  on a KPI table: those rows should add up to that row (e.g. age bands = total staff)
+   ===================================================================== */
+var JUMP_PCT = 50;   // 2026 more than 50% above or below 2025 …
+var JUMP_MIN = 10;   // … unless both figures are below 10 (2 → 4 incidents is not a typo)
+
+function softChecks() {
+  var out = [], secs = sectionsFor();
+  var nf = function (v) { if (v == null || typeof v === 'object') return null; var s = String(v).trim(); if (!s) return null; var x = parseFloat(s); return isNaN(x) ? null : x; };
+  var fm = function (x) { return x.toLocaleString('en'); };
+  var add = function (keys, text) { out.push({ key:keys[0], keys:keys, text:text }); };
+  var more = function (la, a, lb, b) { return 'يزيد «' + la + '» (' + fm(a) + ') على «' + lb + '» (' + fm(b) + ').'; };
+  var over = function (la, a, m, u) { return 'يتجاوز «' + la + '» الحدَّ الأقصى ' + fm(m) + (u === '%' ? '%' : '') + ' (القيمة المُدخلة: ' + fm(a) + ').'; };
+  var jumpText = function (what, a, b) {
+    if (a == null || b == null || a === 0 || Math.max(Math.abs(a), Math.abs(b)) < JUMP_MIN) return '';
+    var p = Math.round(100 * (b - a) / Math.abs(a));
+    if (Math.abs(p) <= JUMP_PCT) return '';
+    return (p > 0 ? 'ارتفع ' : 'انخفض ') + what + ' في 2026 عن 2025 بنسبة ' + fm(Math.abs(p)) + '% (من ' + fm(a) + ' إلى ' + fm(b) + ')؛ تحقّقوا من الرقم ومن وحدته.';
+  };
+  var def = function (secId, fid) {
+    var s = secs.filter(function (x) { return x.id === secId; })[0];
+    return s && s.fields.filter(function (f) { return f.id === fid; })[0];
+  };
+  // one number field (also a card field or a table cell): base = where its siblings live
+  var plain = function (pre, base, f, sibs) {
+    var key = base + '.' + f.id, v = nf(getVal(key)); if (v == null) return;
+    if (f.max != null && v > f.max) add([key], pre + over(f.label, v, f.max, f.units));
+    if (!f.notMore) return;
+    var ref, rf;
+    if (f.notMore.indexOf('.') >= 0) { ref = f.notMore; rf = def.apply(null, f.notMore.split('.')); }
+    else { ref = base + '.' + f.notMore; rf = sibs.filter(function (x) { return x.id === f.notMore; })[0]; }
+    var w = nf(getVal(ref));
+    if (rf && w != null && v > w) add([key, ref], pre + more(f.label, v, rf.label, w));
+  };
+
+  secs.forEach(function (sec, i) {
+    if (sec.directives) return;
+    var pre = (i + 1) + '. ';
+    sec.fields.forEach(function (f) {
+      var key = sec.id + '.' + f.id;
+      if (f.type === 'number') { plain(pre, sec.id, f, sec.fields); return; }
+      if (f.type === 'cards') {
+        (getVal(key) || []).forEach(function (r, n) {
+          if (!hasData(r)) return;
+          f.fields.forEach(function (c) { if (c.type === 'number') plain(pre + (f.item || '') + ' ' + (n + 1) + ': ', key + '.' + n, c, f.fields); });
+        });
+        return;
+      }
+      if (f.type === 'table') {
+        (getVal(key) || []).forEach(function (r, n) {
+          if (!hasData(r)) return;
+          var nm = pre + (f.label || sec.title) + ' — ' + (f.rowName && r[f.rowName] ? '«' + r[f.rowName] + '»' : 'السطر ' + (n + 1)) + ': ';
+          f.cols.forEach(function (c) { if (c.type === 'number') plain(nm, key + '.' + n, c, f.cols); });
+          if (f.jump) { var t = jumpText('الرقم', nf(r[f.jump[0]]), nf(r[f.jump[1]])); if (t) add([key + '.' + n + '.' + f.jump[1]], nm + t); }
+        });
+        return;
+      }
+      if (f.type === 'kpis' && !f.cols) {
+        var vals = getVal(key) || {}, rows = {};
+        f.rows.forEach(function (r) { if (!r.head) rows[r.id] = r; });
+        f.rows.forEach(function (r) {
+          if (r.head) return;
+          var o = vals[r.id] || {}, rk = key + '.' + r.id;
+          KPI_COLS.forEach(function (c) {
+            var v = nf(o[c.id]); if (v == null) return;
+            var at = pre + c.label + ': ';
+            if (r.unit === '%' && v > 100) add([rk + '.' + c.id], at + over(r.label, v, 100, '%'));
+            var rr = r.notMore && rows[r.notMore], ro = r.notMore && vals[r.notMore] || {}, w = nf(ro[c.id]);
+            if (rr && w != null && v > w && (!r.unitOpts || (o.u || '') === (ro.u || ''))) add([rk + '.' + c.id, key + '.' + r.notMore + '.' + c.id], at + more(r.label, v, rr.label, w));
+          });
+          if (r.unit !== '%') { var t = jumpText('«' + r.label + '»', nf(o.y2025), nf(o.y2026)); if (t) add([rk + '.y2026'], pre + t); }
+        });
+        if (f.sumTo) KPI_COLS.forEach(function (c) {
+          var tot = nf((vals[f.sumTo.row] || {})[c.id]), sum = 0, n = 0;
+          f.sumTo.rows.forEach(function (id) { var x = nf((vals[id] || {})[c.id]); if (x != null) { sum += x; n++; } });
+          if (tot == null || !n || Math.abs(sum - tot) < 0.001) return;
+          add([key + '.' + f.sumTo.row + '.' + c.id].concat(f.sumTo.rows.map(function (id) { return key + '.' + id + '.' + c.id; })),
+            pre + c.label + ': يختلف مجموع «' + f.sumTo.label + '» (' + fm(sum) + ') عن «' + rows[f.sumTo.row].label + '» (' + fm(tot) + ').');
+        });
+      }
+    });
+  });
+  return out;
+}
+
+/* final submit = required fields → soft warnings (may send anyway) → sign-off by the manager → send */
+var ROLE = { A:'مدير المشروع', B:'مدير خط الخدمة', C:'مدير الإدارة' };
+
+function showWarnings(warns) {
+  warns.forEach(function (w) { w.keys.forEach(function (k) { var el = document.querySelector('[data-k="' + k + '"]'); if (el) el.classList.add('warnf'); }); });
+  modal('<h2>أرقام تحتاج إلى مراجعة</h2><p class="muted">لا تمنع هذه الملاحظات الإرسال، لكنها تشير إلى أرقام تبدو غير معتادة. راجعوها؛ فإن كانت صحيحة فتابعوا الإرسال، ويُستحسن أن تذكروا السبب في خانة الملاحظات إن وُجدت.</p><ul>' +
+    warns.map(function (w) { return '<li>' + esc(w.text) + '</li>'; }).join('') +
+    '</ul><div class="row"><button class="btn" id="wFix">مراجعة الأرقام</button><button class="btn ghost" id="wGo">الأرقام صحيحة، متابعة الإرسال</button></div>');
+  $('wFix').onclick = function () { closeModal(); var el = document.querySelector('[data-k="' + warns[0].key + '"]'); if (el) { el.scrollIntoView({ block:'center' }); el.focus(); } };
+  $('wGo').onclick = function () { signOff(warns); };
+}
+
+function signOff(warns) {
+  var prev = S.answers.signoff || {}, role = ROLE[S.unit.type] || 'المدير المسؤول';
+  modal('<h2>اعتماد البيانات وإرسالها</h2><p class="muted">يعتمد ' + role + ' هذه البيانات قبل إرسالها إلى فريق إعداد التقرير، ويمكنكم العودة إلى النموذج وتعديله لاحقًا إن لزم.</p>' +
+    (warns.length ? '<div class="msg warn">ستُرسَل البيانات مع ملاحظات على الأرقام أكّدتم صحتها (عددها: ' + warns.length + ').</div>' : '') +
+    '<label class="f" for="sgName">اسم المعتمِد<span class="req">*</span></label><input type="text" id="sgName" autocomplete="name">' +
+    '<label class="f" for="sgTitle">المسمى الوظيفي<span class="req">*</span></label><input type="text" id="sgTitle" placeholder="مثال: ' + role + '">' +
+    '<label class="chk"><input type="checkbox" id="sgOk"><span>أُقِرّ بصحة هذه البيانات ومطابقتها للسجلات المتاحة لدينا حتى تاريخه.</span></label>' +
+    '<div id="sgMsg"></div><div class="row"><button class="btn green" id="mGo">اعتماد وإرسال</button><button class="btn ghost" id="mNo">إلغاء</button></div>');
+  $('sgName').value = prev.name || getVal('s1.manager') || getVal('s1.head') || '';
+  $('sgTitle').value = prev.title || '';
+  $('mNo').onclick = closeModal;
+  $('mGo').onclick = function () {
+    var name = $('sgName').value.trim(), title = $('sgTitle').value.trim(), ok = $('sgOk').checked;
+    $('sgName').classList.toggle('bad', !name); $('sgTitle').classList.toggle('bad', !title);
+    if (!name || !title || !ok) { $('sgMsg').innerHTML = '<div class="msg err">' + (!name || !title ? 'اكتبوا اسم المعتمِد ومسماه الوظيفي' + (ok ? '.' : '، وأقرّوا بصحة البيانات.') : 'أقرّوا بصحة البيانات بتحديد المربع.') + '</div>'; return; }
+    setVal('signoff', { name:name, title:title, at:stamp(), warnings:warns.map(function (w) { return w.text; }) });
+    closeModal();
+    saveNow(true).then(function (sent) {
+      if (!sent) return;
+      modal('<h2>شكرًا لكم</h2><p class="muted">استلمنا إجابات «' + esc(S.unit.name) + '» بنجاح، واعتمدها ' + esc(name) + ' (' + esc(title) + ').</p><div class="row"><button class="btn" id="mBack">العودة إلى القائمة</button><button class="btn ghost" id="mStay">البقاء في النموذج</button></div>');
+      $('mBack').onclick = function () { closeModal(); back(); };
+      $('mStay').onclick = closeModal;
+    });
+  };
+}
+
+function stamp() { var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+
+function submit() {
+  var miss = validate();
+  [].forEach.call(document.querySelectorAll('.bad, .warnf'), function (e) { e.classList.remove('bad'); e.classList.remove('warnf'); });
+  if (miss.length) {
+    miss.forEach(function (m) { var el = document.querySelector('[data-k="' + m.key + '"]'); if (el) el.classList.add('bad'); });
+    modal('<h2>بعض الحقول المطلوبة فارغة</h2><p class="muted">أكملوها ثم أعيدوا الإرسال (حُفظت إجاباتكم مسودةً):</p><ul>' +
+      miss.map(function (m) { return '<li>' + esc(m.text) + '</li>'; }).join('') + '</ul><div class="row"><button class="btn" id="mOk">الانتقال إلى أول حقل ناقص</button></div>');
+    $('mOk').onclick = function () { closeModal(); var el = document.querySelector('[data-k="' + miss[0].key + '"]'); if (el) { el.scrollIntoView({ block:'center' }); el.focus(); } };
+    saveNow(false, true);
+    return;
+  }
+  var warns = softChecks();
+  if (warns.length) { showWarnings(warns); saveNow(false, true); return; }
+  signOff([]);
+}
+
+function back() {
+  if (S.dirty) { saveNow(false).then(function (ok) { if (ok) { stopTimer(); renderUnits(); show('vUnits'); } }); return; }
+  stopTimer(); renderUnits(); show('vUnits');
+}
+
+function startTimer() { stopTimer(); S.timer = setInterval(function () { if (S.dirty) saveNow(false, true); }, AUTOSAVE_MS); }
+function stopTimer() { if (S.timer) clearInterval(S.timer); S.timer = null; }
+
+/* =====================================================================
+   ADMIN SCREEN (admin password only): progress · Excel download · access codes
+   ===================================================================== */
+var STATUS_AR = { empty:'لم يبدأ بعد', draft:'مسودة', submitted:'أُرسل نهائيًا', returned:'أُعيد للتصحيح' };
+var XL_BTN = 'تنزيل الإجابات (Excel)';
+
+function stOf(u) { return STATUS_AR[u.status] ? u.status : 'empty'; }
+
+function renderAdmin() {
+  var f = S.admFilter || '', n = S.units.length, cnt = { empty:0, draft:0, submitted:0, returned:0 };
+  S.units.forEach(function (u) { cnt[stOf(u)]++; });
+  var pc = function (x) { return n ? (100 * x / n).toFixed(1) : 0; };
+  var stat = function (cls, v, t) { return '<div class="stat ' + cls + '"><b>' + v + '</b><span>' + t + '</span></div>'; };
+  var opts = [['', 'الكل'], ['empty', STATUS_AR.empty], ['draft', STATUS_AR.draft], ['submitted', STATUS_AR.submitted], ['returned', STATUS_AR.returned]];
+  var h = '<div class="adm"><h3>لوحة المسؤول</h3>' +
+    '<p class="muted" style="margin:0">تابعوا هنا تقدّم كل مشروع وخط خدمة وإدارة، ونزّلوا الإجابات كلها في ملف Excel واحد، وانسخوا رموز الدخول لإرسالها في رسائل الدعوة. ولفتح أي نموذج اضغطوا على اسمه.</p>' +
+    '<div class="stats">' + stat('', n, 'إجمالي النماذج') + stat('', cnt.empty, STATUS_AR.empty) + stat('draft', cnt.draft, STATUS_AR.draft) + stat('submitted', cnt.submitted, STATUS_AR.submitted) + stat('returned', cnt.returned, STATUS_AR.returned) + '</div>' +
+    '<div class="pbar"><i style="width:' + pc(cnt.submitted) + '%;background:var(--green)"></i><i style="width:' + pc(cnt.returned) + '%;background:#d06a6a"></i><i style="width:' + pc(cnt.draft) + '%;background:#e3a948"></i></div>' +
+    '<div class="small">نسبة الإرسال النهائي: <b>' + Math.round(pc(cnt.submitted)) + '%</b> (' + cnt.submitted + ' من ' + n + ')</div>' +
+    '<div class="tools"><button class="btn" id="btnXl">' + XL_BTN + '</button>' +
+    '<button class="btn ghost" id="btnCodes">نسخ رموز الدخول كلها</button>' +
+    '<button class="btn ghost" id="btnRefresh">تحديث</button><span class="sp"></span>' +
+    '<span class="flt"><label class="small" for="admFilter">عرض:</label><select id="admFilter">' +
+    opts.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === f ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></span></div>' +
+    '<div class="help">لا يتضمن ملف Excel رموز الدخول؛ حفاظًا على سريتها. ولإعادة نموذج مُرسَل إلى فريقه للتصحيح، اضغطوا «إعادة» بجوار حالته، أو افتحوه وراجعوه أولًا.</div><div id="admMsg"></div></div>';
+
+  var list = S.units.filter(function (u) { return !f || stOf(u) === f; });
+  h += '<div class="tblwrap"><table class="rep adm-t"><thead><tr><th style="width:36%">الاسم</th><th>الفئة</th><th>الحالة</th><th>آخر حفظ</th><th>رمز الدخول</th></tr></thead><tbody>';
+  list.forEach(function (u) {
+    var st = stOf(u);
+    h += '<tr><td><button class="nm" data-open="' + esc(u.id) + '"' + (FORMS[u.type] ? '' : ' disabled') + '>' + esc(u.name) + '</button></td>' +
+      '<td class="small">' + esc(u.group) + '</td>' +
+      '<td><span class="chip ' + (st === 'empty' ? '' : st) + '">' + STATUS_AR[st] + '</span>' +
+        (st === 'submitted' ? '<button class="rbtn" data-ret="' + esc(u.id) + '">إعادة</button>' : '') +
+        (st === 'returned' && u.review ? '<div class="rnote" title="' + esc(u.review.note) + '">' + esc(u.review.note) + '</div>' : '') + '</td>' +
+      '<td class="small">' + esc(u.updatedAt || '—') + (u.updatedBy ? '<br>' + esc(u.updatedBy) : '') + '</td>' +
+      '<td>' + (u.code ? '<span class="code">' + esc(u.code) + '</span><button class="cp" data-code="' + esc(u.code) + '">نسخ</button>' : '<span class="small">—</span>') + '</td></tr>';
+  });
+  if (!list.length) h += '<tr><td colspan="5" class="small" style="padding:14px">لا توجد نماذج بهذه الحالة.</td></tr>';
+  h += '</tbody></table></div>';
+  $('adminBox').innerHTML = h;
+
+  $('btnXl').onclick = downloadExcel;
+  $('btnRefresh').onclick = function () { loadUnits(); };
+  $('admFilter').onchange = function () { S.admFilter = this.value; renderAdmin(); };
+  $('btnCodes').onclick = function () {
+    var lines = ['الاسم\tالفئة\tرمز الدخول'].concat(S.units.map(function (u) { return [u.name, u.group, u.code || ''].join('\t'); }));
+    copyText(lines.join('\n')).then(function (ok) {
+      admMsg(ok ? 'ok' : 'err', ok ? 'نُسخت رموز الدخول كلها مع أسماء الجهات وفئاتها. الصقوها في Excel لتجهيز رسائل الدعوة.' : 'تعذّر النسخ تلقائيًا في هذا المتصفح؛ انسخوا الرموز من الجدول.');
+    });
+  };
+  [].forEach.call(document.querySelectorAll('[data-open]'), function (b) { b.onclick = function () { openUnit(b.getAttribute('data-open')); }; });
+  [].forEach.call(document.querySelectorAll('[data-ret]'), function (b) {
+    b.onclick = function () {
+      var u = S.units.filter(function (x) { return x.id === b.getAttribute('data-ret'); })[0];
+      returnDialog(u, function () { renderAdmin(); admMsg('ok', 'أُعيد «' + esc(u.name) + '» للتصحيح، وسيرى الفريق ملاحظتكم عند فتح النموذج.'); });
+    };
+  });
+  [].forEach.call(document.querySelectorAll('.cp'), function (b) {
+    b.onclick = function () {
+      copyText(b.getAttribute('data-code')).then(function (ok) { b.textContent = ok ? 'نُسخ ✓' : 'تعذّر'; setTimeout(function () { b.textContent = 'نسخ'; }, 1500); });
+    };
+  });
+}
+
+function admMsg(cls, text) { var m = $('admMsg'); if (m) m.innerHTML = text ? '<div class="msg ' + cls + '">' + text + '</div>' : ''; }
+
+function copyText(t) {
+  S.lastCopy = t;
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return copyFallback(t); });
+  }
+  return Promise.resolve(copyFallback(t));
+}
+function copyFallback(t) {
+  var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta); return ok;
+}
+
+function downloadExcel() {
+  var b = $('btnXl'); b.disabled = true; b.textContent = 'جارٍ تجهيز الملف…'; admMsg('');
+  api('export').then(function (r) {
+    if (!r.ok) { admMsg('err', errText(r)); return; }
+    // the reply also carries the latest status of every unit: refresh the progress view (codes kept from the last list)
+    var codes = {}; S.units.forEach(function (u) { codes[u.id] = u.code; });
+    if (r.units) S.units = r.units.map(function (u) { u.code = codes[u.id]; return u; });
+    var bytes = buildXlsx(S.units, r.answers || {});
+    var name = 'استبيان بيانات 2026 - الإجابات - ' + String(r.at || '').replace(/:/g, '-') + '.xlsx';
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([bytes], { type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+    a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+    S.lastExport = name;
+    renderAdmin();
+    admMsg('ok', 'نُزِّل ملف الإجابات، وتجدونه في مجلد التنزيلات على جهازكم.');
+  }, function () { admMsg('err', ERR.network); }).catch(function (e) {
+    admMsg('err', 'تعذّر تجهيز الملف: ' + esc(e && e.message || e));
+  }).then(function () { var x = $('btnXl'); if (x) { x.disabled = false; x.textContent = XL_BTN; } });
+}
+
+/* ---------- Excel content. Everything comes from the form config (FORMS / DEPT), so new fields,
+   rows or departments appear in the file without changing this code.
+   Sheets: المتابعة (one row per unit) · per form type a main sheet (one row per unit, one column per single field)
+   · KPI sheets (one row per unit × KPI) · one sheet per repeating table/cards · المرفقات (files with links). */
+var XL_MAIN = { A:'المشروعات', B:'خطوط الخدمة', C:'الإدارات' };
+
+function buildXlsx(units, data) { return xlsxFile(exportSheets(units, data)); }
+
+function exportSheets(units, data) {
+  var order = [], byKey = {};
+  var sheet = function (key, name, head, keep) {
+    if (!byKey[key]) { byKey[key] = { name:name, head:head.slice(), rows:[], keep:!!keep, cols:{} }; order.push(byKey[key]); }
+    return byKey[key];
+  };
+  var prog = sheet('prog', 'المتابعة', ['الرمز','الاسم','الفئة','النموذج','الحالة','آخر حفظ','آخر من حفظ',
+    'اعتمد البيانات','المسمى الوظيفي','تاريخ الاعتماد','ملاحظات على الأرقام أكّد المرسِل صحتها',
+    'آخر ملاحظة إعادة للتصحيح','أعاده للتصحيح','تاريخ الإعادة'], true);
+  var files = { name:'المرفقات', head:['الرمز','الاسم','القسم','الملف','الرابط','الحجم (كيلوبايت)'], rows:[] };
+  units.forEach(function (u) {
+    var d = data[u.id] || {}, st = STATUS_AR[d.status] ? d.status : 'empty', so = (d.answers || {}).signoff || {};
+    prog.rows.push([u.id, u.name, u.group, FORMS[u.type] ? FORMS[u.type].title : u.type, STATUS_AR[st], d.updatedAt || '', d.updatedBy || '',
+      so.name || '', so.title || '', so.at || '', Array.isArray(so.warnings) ? so.warnings.join('\n') : '',
+      d.review ? d.review.note || '' : '', d.review ? d.review.by || '' : '', d.review ? d.review.at || '' : '']);
+  });
+
+  Object.keys(FORMS).forEach(function (T) {
+    var mine = units.filter(function (u) { return u.type === T; });
+    if (!mine.length) return;
+    var main = sheet('main' + T, T + ' - ' + (XL_MAIN[T] || FORMS[T].title), ['الرمز','الاسم','الفئة','الحالة','آخر حفظ'], true);
+    mine.forEach(function (u) {
+      var d = data[u.id] || {}, ans = d.answers || {}, st = STATUS_AR[d.status] ? d.status : 'empty';
+      var row = [u.id, u.name, u.group, STATUS_AR[st], d.updatedAt || ''];
+      main.rows.push(row);
+      var put = function (key, head, v) {
+        if (!(key in main.cols)) { main.cols[key] = main.head.length; main.head.push(head); }
+        row[main.cols[key]] = v;
+      };
+      var addFiles = function (secTitle, list) {
+        (Array.isArray(list) ? list : []).forEach(function (fl) {
+          if (fl && fl.name) files.rows.push([u.id, u.name, secTitle, fl.name, fl.url || '', fl.size ? Math.max(1, Math.round(fl.size / 1024)) : '']);
+        });
+      };
+      formSections(u).forEach(function (sec) {
+        var a = ans[sec.id] || {};
+        if (sec.asof) put(sec.id + '.asof', 'البيانات حتى تاريخ — ' + sec.title, a.asof || '');
+        if (sec.directives) {
+          DIRECTIVES.forEach(function (t, j) {
+            var o = a['d' + (j + 1)] || {}, p = 'التوجيه ' + (j + 1) + ' — ';
+            put(sec.id + '.d' + j + '.rel', p + 'هل يخص الموقع؟', o.rel || '');
+            put(sec.id + '.d' + j + '.done', p + 'ما أُنجز في 2026', o.done || '');
+            put(sec.id + '.d' + j + '.val', p + 'الرقم', xNum(o.val));
+            put(sec.id + '.d' + j + '.unit', p + 'الوحدة', o.unit || '');
+            addFiles(sec.title + ' — التوجيه ' + (j + 1), o.files);
+          });
+          return;
+        }
+        sec.fields.forEach(function (f) {
+          var v = a[f.id];
+          if (f.type === 'files') { addFiles(sec.title, v); return; }
+          if (f.type === 'table' || f.type === 'cards') {
+            var defs = f.type === 'cards' ? f.fields : f.cols, cols = [];
+            defs.forEach(function (c) { cols = cols.concat(fieldCols(c)); });
+            var sh = sheet(T + '|' + sec.id + '.' + f.id + '|' + defs.map(function (c) { return c.id; }).join(','),
+              T + ' - ' + (f.label || sec.title), ['الرمز','الاسم'].concat(cols.map(function (c) { return c.h; })));
+            (Array.isArray(v) ? v : []).forEach(function (r) {
+              if (hasData(r)) sh.rows.push([u.id, u.name].concat(cols.map(function (c) { return c.get(r); })));
+            });
+            return;
+          }
+          if (f.type === 'kpis') {
+            var std = !f.cols, kc = f.cols || KPI_COLS;
+            var ks = sheet(T + '|kpis|' + (std ? 'std' : sec.id + '.' + f.id + '|' + kc.map(function (c) { return c.id; }).join(',')),
+              T + ' - ' + (std ? 'المؤشرات' : sec.title),
+              ['الرمز','الاسم','القسم','المجموعة','البند'].concat(f.noUnit ? [] : ['الوحدة'], kc.map(function (c) { return c.label; }), std ? ['التغيّر 2026 مقابل 2025','ملاحظات'] : []));
+            if (!hasData(v)) return;
+            var grp = '';
+            f.rows.forEach(function (r) {
+              if (r.head) { grp = r.head; return; }
+              var o = (v || {})[r.id] || {}, pts = r.unit === '%';
+              var row2 = [u.id, u.name, sec.title, grp, r.label];
+              if (!f.noUnit) row2.push(r.unitOpts ? (o.u || '') : (r.unit || ''));
+              kc.forEach(function (c) { row2.push(xCell(c, o[c.id])); });
+              if (std) { var dl = kpiDelta(o, pts); row2.push(dl && pts ? dl + ' نقطة' : dl, o.note || ''); }
+              ks.rows.push(row2);
+            });
+            return;
+          }
+          fieldCols(f).forEach(function (c, n) { put(sec.id + '.' + f.id + '#' + n, c.h, c.get(a)); });
+        });
+      });
+    });
+  });
+  if (files.rows.length) order.push(files);
+  return order.filter(function (s) { return s.keep || s.rows.length || s === files; });
+}
+
+// one field → its Excel column(s); money/measure give two (value + currency/unit)
+function fieldCols(f) {
+  var lab = f.label || '';
+  if (f.type === 'money' || f.type === 'measure') return [
+    { h:lab + ' — القيمة', get:function (o) { var x = o && o[f.id]; return xNum(x && x.v); } },
+    { h:lab + (f.type === 'money' ? ' — العملة' : ' — الوحدة'), get:function (o) { var x = o && o[f.id]; return x && x.u || ''; } }];
+  if (f.type === 'files' || f.type === 'table' || f.type === 'cards' || f.type === 'kpis') return [];
+  return [{ h:lab + (f.units ? ' (' + f.units + ')' : ''), get:function (o) { return xCell(f, o && o[f.id]); } }];
+}
+function xCell(f, v) { return f.type === 'number' ? xNum(v) : (v == null || typeof v === 'object' ? '' : String(v)); }
+function xNum(v) {
+  if (v == null || typeof v === 'object') return '';
+  var s = String(v).trim();
+  return /^-?\d+(\.\d+)?$/.test(s) ? Number(s) : s;
+}
+
+/* ---------- tiny .xlsx writer (no library): inline strings, right-to-left sheets, bold frozen header,
+   filter on the header row, column widths from the content. Text is never read as a formula. */
+function xlsxFile(sheets) {
+  var used = {};
+  sheets.forEach(function (s) { s.xname = xlSheetName(s.name, used); });
+  var X = function (s) {
+    return String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  };
+  var col = function (i) { var s = ''; i++; while (i) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+  var NS = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  var HEAD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  var parts = [];
+  var defined = [];
+
+  sheets.forEach(function (s, si) {
+    var ncol = s.head.length;
+    s.rows.forEach(function (r) { if (r.length > ncol) ncol = r.length; });
+    var width = [];
+    for (var c = 0; c < ncol; c++) {
+      var w = Math.min(String(s.head[c] || '').length, 28);
+      s.rows.forEach(function (r) { var v = r[c]; if (v != null && v !== '') w = Math.max(w, Math.min(String(v).length, 60)); });
+      width.push(Math.max(8, Math.min(60, Math.round(w * 1.1) + 2)));
+    }
+    var cell = function (ref, v, style) {
+      if (v == null || v === '') return '';
+      if (typeof v === 'number' && isFinite(v)) return '<c r="' + ref + '"' + (style ? ' s="' + style + '"' : '') + '><v>' + v + '</v></c>';
+      var t = String(v); if (t.length > 32000) t = t.slice(0, 32000) + '…';
+      return '<c r="' + ref + '" t="inlineStr" s="' + (style || (t.length > 50 || /\n/.test(t) ? 2 : 0)) + '"><is><t xml:space="preserve">' + X(t) + '</t></is></c>';
+    };
+    var rows = '<row r="1">' + s.head.map(function (h, c) { return cell(col(c) + '1', h, 1); }).join('') + '</row>';
+    s.rows.forEach(function (r, ri) {
+      var n = ri + 2, cells = '';
+      for (var c = 0; c < ncol; c++) cells += cell(col(c) + n, r[c], 0);
+      rows += '<row r="' + n + '">' + cells + '</row>';
+    });
+    var ref = 'A1:' + col(ncol - 1) + (s.rows.length + 1);
+    defined.push('<definedName name="_xlnm._FilterDatabase" localSheetId="' + si + '" hidden="1">\'' + X(s.xname.replace(/'/g, "''")) + '\'!$A$1:$' + col(ncol - 1) + '$' + (s.rows.length + 1) + '</definedName>');
+    parts.push(['xl/worksheets/sheet' + (si + 1) + '.xml', HEAD + '<worksheet ' + NS + '><sheetViews><sheetView rightToLeft="1"' + (si === 0 ? ' tabSelected="1"' : '') + ' workbookViewId="0">' +
+      '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' +
+      '<sheetFormatPr defaultRowHeight="15"/><cols>' + width.map(function (w, c) { return '<col min="' + (c + 1) + '" max="' + (c + 1) + '" width="' + w + '" customWidth="1"/>'; }).join('') + '</cols>' +
+      '<sheetData>' + rows + '</sheetData><autoFilter ref="' + ref + '"/></worksheet>']);
+  });
+
+  var files = [
+    ['[Content_Types].xml', HEAD + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+      '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+      sheets.map(function (s, i) { return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; }).join('') + '</Types>'],
+    ['_rels/.rels', HEAD + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml', HEAD + '<workbook ' + NS + '><bookViews><workbookView/></bookViews><sheets>' +
+      sheets.map(function (s, i) { return '<sheet name="' + X(s.xname) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>'; }).join('') +
+      '</sheets><definedNames>' + defined.join('') + '</definedNames></workbook>'],
+    ['xl/_rels/workbook.xml.rels', HEAD + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      sheets.map(function (s, i) { return '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>'; }).join('') +
+      '<Relationship Id="rId' + (sheets.length + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ['xl/styles.xml', HEAD + '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+      '<fonts count="2"><font><sz val="11"/><name val="Arial"/><family val="2"/></font><font><b/><sz val="11"/><color rgb="FF1B4F8F"/><name val="Arial"/><family val="2"/></font></fonts>' +
+      '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEAF1FA"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+      '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+      '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+      '<cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top"/></xf>' +
+      '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>' +
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs>' +
+      '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>']
+  ].concat(parts);
+  var enc = new TextEncoder();
+  return zipStore(files.map(function (f) { return [f[0], enc.encode(f[1])]; }));
+}
+
+// Excel tab names: at most 31 characters, none of \ / ? * [ ] :, unique
+function xlSheetName(n, used) {
+  n = String(n).replace(/[\\\/?*\[\]:]/g, ' ').replace(/\s+/g, ' ').replace(/^'+|'+$/g, '').trim() || 'ورقة';
+  if (n.length > 31) { n = n.slice(0, 31); var sp = n.lastIndexOf(' '); if (sp > 15) n = n.slice(0, sp); n = n.replace(/[\s\-—]+$/, ''); }
+  var base = n, i = 2;
+  while (used[n.toLowerCase()]) { var suf = ' ' + i++; n = base.slice(0, 31 - suf.length) + suf; }
+  used[n.toLowerCase()] = 1;
+  return n;
+}
+
+// minimal ZIP (no compression) — enough for an .xlsx
+function zipStore(files) {
+  var T = zipStore.t;
+  if (!T) { T = zipStore.t = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; T[n] = c >>> 0; } }
+  var crc = function (b) { var c = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) c = T[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  var enc = new TextEncoder(), chunks = [], central = [], off = 0;
+  files.forEach(function (f) {
+    var name = enc.encode(f[0]), data = f[1], c = crc(data);
+    var lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true);
+    lh.setUint16(10, 0, true); lh.setUint16(12, 33, true); lh.setUint32(14, c, true); lh.setUint32(18, data.length, true);
+    lh.setUint32(22, data.length, true); lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+    var ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true);
+    ch.setUint16(10, 0, true); ch.setUint16(12, 0, true); ch.setUint16(14, 33, true); ch.setUint32(16, c, true);
+    ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, name.length, true);
+    ch.setUint32(42, off, true);
+    chunks.push(new Uint8Array(lh.buffer), name, data);
+    central.push(new Uint8Array(ch.buffer), name);
+    off += 30 + name.length + data.length;
+  });
+  var cdSize = central.reduce(function (s, b) { return s + b.length; }, 0);
+  var end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+  end.setUint32(12, cdSize, true); end.setUint32(16, off, true);
+  var all = chunks.concat(central, [new Uint8Array(end.buffer)]);
+  var out = new Uint8Array(all.reduce(function (s, b) { return s + b.length; }, 0)), p = 0;
+  all.forEach(function (b) { out.set(b, p); p += b.length; });
+  return out;
+}
+
+/* =====================================================================
+   SMALL HELPERS
+   ===================================================================== */
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+function signed(x) { return (x > 0 ? '+' : '') + x.toLocaleString('en'); }
+function domId(k) { return 'f_' + k.replace(/\./g, '_'); }
+function toLatin(s) { return String(s).replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 1632; }).replace(/[۰-۹]/g, function (d) { return d.charCodeAt(0) - 1776; }).replace(/٫/g, '.').replace(/٬/g, ','); }
+function modal(html) { $('modalCard').innerHTML = html; $('modal').classList.remove('hidden'); }
+function closeModal() { $('modal').classList.add('hidden'); }
+
+/* =====================================================================
+   START
+   ===================================================================== */
+$('btnLogin').onclick = login;
+$('inPw').onkeydown = function (e) { if (e.key === 'Enter') login(); };
+$('btnSave').onclick = function () { saveNow(false); };
+$('btnSubmit').onclick = submit;
+$('btnBack').onclick = back;
+window.addEventListener('beforeunload', function (e) { if (S.dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+(function () {
+  var saved = null; try { saved = JSON.parse(sessionStorage.getItem('q27') || 'null'); } catch (e) {}
+  if (saved) { S.name = saved.name; S.pw = saved.pw; $('inName').value = saved.name; loadUnits(); }
+  else show('vLogin');
+})();
+</script>
+</body>
+</html>
