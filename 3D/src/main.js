@@ -1,7 +1,7 @@
 // 3D strategic tanks map. Starts everything, moves between map, site and tank, and draws each picture.
 import * as T from 'three'; import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
-import { json } from './files.js'; import { bigMap, sky, SUN, U, wx, wz } from './land.js'; import { loadShared, loadSite } from './site.js'; import { loadTank } from './tank.js'
-import { Flight } from './flight.js'; import { UI } from './ui.js'; import { follow, loadPlaces, loadSheet, toneOf } from './data.js'; import { enter } from './source.js'
+import { json } from './files.js'; import { bigMap, sky, SUN, U, wx, wz } from './land.js'; import { loadShared, loadSite } from './site.js'; import { loadTank, pulse } from './tank.js'
+import { Flight } from './flight.js'; import { UI } from './ui.js'; import { follow, isFresh, loadPlaces, loadSheet, toneOf } from './data.js'; import { enter } from './source.js'
 const canvas = document.querySelector('#scene'), still = matchMedia('(prefers-reduced-motion: reduce)').matches, small = () => innerWidth < 760, lite = Math.min(screen.width, screen.height) < 700, { min, max, log } = Math
 // Which way the camera looks at each site (compass degrees) and how steeply. A site not listed here still works.
 const LOOK = { 'ras-badran': [72, 21], 'ras-ghareb': [62, 24], 'ras-shukeir': [40, 24], agrood: [205, 24] }, other = [30, 25]
@@ -36,7 +36,7 @@ function need(key, quiet, again) {                                             /
   }).catch(e => { console.error(e); s.job = null; s.state = 'wait'; s.failed = true; ui.busy(null); if (s.asked) { const b = document.querySelector('#busy'); b.hidden = false; b.textContent = `${app.byKey[key]?.name || key} could not be loaded. Click the site to try again.` } })
 }
 /** New figures (first load, or a changed sheet): the list, the labels, the roofs and the rings all follow. */
-function figures() { for (const tag in app.tanks) { const t = app.byTag[tag]; app.tanks[tag].set(t ? t.levelM : null, toneOf(t)) } }
+function figures() { for (const tag in app.tanks) { const t = app.byTag[tag]; app.tanks[tag].set(t ? t.levelM : null, toneOf(t)); app.tanks[tag].fresh(isFresh(t)) } }
 app.apply = sheet => { app.sheet = sheet; app.byTag = Object.fromEntries(sheet.tanks.map(t => [t.tag, t])); app.byKey = Object.fromEntries(sheet.sites.map(s => [s.key, s])); ui.sheet(sheet, app.places); figures(); if ((app.tag && !app.byTag[app.tag]) || (app.site && !app.byKey[app.site])) go(null) }
 
 function sizes() { W = innerWidth; H = innerHeight; if (!r) return; r.setSize(W, H, false); cam.aspect = W / H; const b = r.getDrawingBufferSize(new T.Vector2()); U.uRes.value.copy(b) }
@@ -55,7 +55,7 @@ function frame(now) {
   // which site is in front of us
   let here = null; for (const k in G.areas) { const a = G.areas[k]; if (a.tanks && app.byKey[k] && Math.hypot(fly.v.x - wx((a.west + a.east) / 2), fly.v.z - wz((a.south + a.north) / 2)) < 13e3) here = k }
   if (!fly.run) { if (here && d < 26e3) { need(here); if (app.site != here) { app.site = here; app.tag = null; ui.show(here, null) } } else if (d > 6e4 && app.site) { app.site = app.tag = null; ui.show(null, null); for (const t in app.tanks) app.tanks[t].want = 0 } }
-  let hole = 0, moved = false; for (const k in app.sites) { const s = app.sites[k]; if (s.state != 'ready') continue; const a = Math.hypot(cam.position.x - s.group.position.x, cam.position.z - s.group.position.z), on = s.group.visible = d < 7e4 && a < 1.1e5; if (on && hole < 4) U.uHoles.value[hole++].copy(s.hole); if (!on) continue
+  pulse(now, still); let hole = 0, moved = false; for (const k in app.sites) { const s = app.sites[k]; if (s.state != 'ready') continue; const a = Math.hypot(cam.position.x - s.group.position.x, cam.position.z - s.group.position.z), on = s.group.visible = d < 7e4 && a < 1.1e5; if (on && hole < 4) U.uHoles.value[hole++].copy(s.hole); if (!on) continue
     for (const o of s.tanks) { const q = V.set(o.world.x, o.world.y * y, o.world.z).distanceTo(cam.position), w = q < (lite ? 260 : 620) ? 'near' : q < 2600 ? 'mid' : 'far'; if (o.detail(w)) moved = true; if (o.update(dt, still)) moved = true } if (s.wires) s.wires.visible = d < 2500; if (s.key == 'ras-shukeir' || s.spin) { if (!still && now - spun > 30) { s.spin(now / 1000); spun = now } } }
   while (hole < 4) U.uHoles.value[hole++].set(1, 1, 0, 0)
   if (moved && d < 12e3) r.shadowMap.needsUpdate = true; shadows(d); r.render(scene, cam); ui.layout(project, { dist: d, site: here, tag: app.tag, W, H }); app.dist = d
@@ -78,7 +78,7 @@ async function start() {
   for (const t in app.places) { const m = PL[app.places[t].module], p = m?.tanks.find(a => a.number == app.places[t].number), a = p && G.areas[m.site].tanks.find(q => Math.hypot(q.x - p.x, q.y - p.y) < 30); app.places[t].diameter = a?.diameter_m }
   world.add(map.group); ui.credit(G.credit); for (const k in G.areas) if (G.areas[k].tanks) { const t = G.areas[k].tanks, x = wx(t.reduce((s, a) => s + a.x, 0) / t.length), z = wz(t.reduce((s, a) => s + a.y, 0) / t.length); ui.siteLabel(k, new T.Vector3(x, map.height(x, z) + 300, z)) }
   fly = app.fly = new Flight(cam, canvas, (x, z) => { for (const k in app.sites) { const s = app.sites[k]; if (s.hole && x > s.hole.x && x < s.hole.z && z > s.hole.y && z < s.hole.w) return max(s.height(x, z), 0) } return max(map.height(x, z), 0) }, still)
-  sizes(); app.apply(sheet); ui.show(null, null); document.body.dataset.at = 'map'; const v = view(); fly.c.maxDistance = max(v.dist * 1.35, 4e5); off = [-free()[2], -free()[3]]; fly.v = { ...v, dist: still ? v.dist : v.dist * 1.22, az: v.az - (still ? 0 : 14) }; await r.compileAsync(scene, cam); clicks(); requestAnimationFrame(frame); tick(Promise.resolve()); ui.ready(); fly.fly(v); app.r = r; app.go = go; app.ready = true; follow(app.apply)
+  sizes(); app.apply(sheet); ui.show(null, null); document.body.dataset.at = 'map'; const v = view(); fly.c.maxDistance = max(v.dist * 1.35, 4e5); off = [-free()[2], -free()[3]]; fly.v = { ...v, dist: still ? v.dist : v.dist * 1.22, az: v.az - (still ? 0 : 14) }; await r.compileAsync(scene, cam); clicks(); requestAnimationFrame(frame); tick(Promise.resolve()); ui.ready(); fly.fly(v); app.r = r; app.go = go; app.ready = true; follow(app.apply); app.tick = () => { if (ui.tick()) figures() }; setInterval(app.tick, 30e3)       // times grow older; after 24 hours a tank's mark goes by itself
   if (!lite) setTimeout(async () => { for (const s of sheet.sites) { while (fly.run) await new Promise(q => setTimeout(q, 300)); await need(s.key, true) } app.all = true }, 2500)       // fetch the sites quietly, so the first flight is smooth
 }
 start().catch(e => { console.error(e); ui.fail(e.plain || /3D/.test(e.message) ? e.message : 'The map could not be loaded. Check the connection and try again.') })

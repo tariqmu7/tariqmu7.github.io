@@ -4,6 +4,13 @@ import { json, model, picture } from './files.js'
 export const TONES = { green: '#1b6b3a', blue: '#1f6f8b', amber: '#8a6410', grey: '#5a6472', red: '#c02828' }      // same as the present dashboard
 const RING = { green: '#2fae5d', blue: '#2a9fd0', amber: '#eba21a', grey: '#aeb8c4', red: '#e53935' }              // the same five, brighter so they read on sand
 let K, L = {}; const rings = {}
+// The beacon of a tank updated in the last 24 hours: a soft column of light and a ring that runs outward. Both in the house lime, no status has that colour.
+const GLOW = '#b6f04a', fade = (() => { const c = document.createElement('canvas'); c.width = 1; c.height = 64; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 64); g.addColorStop(0, '#000'); g.addColorStop(1, '#fff'); x.fillStyle = g; x.fillRect(0, 0, 1, 64); return new T.CanvasTexture(c) })()
+const beamMat = new T.MeshBasicMaterial({ color: GLOW, alphaMap: fade, transparent: true, opacity: .6, side: T.DoubleSide, depthWrite: false, fog: false }), waveMat = new T.MeshBasicMaterial({ color: GLOW, transparent: true, side: T.DoubleSide, depthWrite: false, fog: false })
+const beamGeo = new T.CylinderGeometry(58, 58, 75, 64, 1, true).translate(0, 37.5, 0), waveGeo = new T.RingGeometry(.94, 1, 96).rotateX(-Math.PI / 2)
+function beacon() { const g = new T.Group(), beam = new T.Mesh(beamGeo, beamMat), wave = new T.Mesh(waveGeo, waveMat); beam.renderOrder = wave.renderOrder = 6; wave.position.y = 21; g.add(beam, wave); g.wave = wave; return g }
+/** Once per picture: where the running ring is. still = no movement, one steady ring. */
+let run = 0; export function pulse(ms, still) { run = still ? .35 : ms / 2600 % 1; waveMat.opacity = .95 * (1 - run); beamMat.opacity = still ? .55 : .5 + .12 * Math.sin(ms / 2600 * Math.PI * 2) }
 export async function loadTank() {
   const [k, near, mid, far, shell, inner, roof] = await Promise.all([json('tanks/out/tank.json'), ...['near', 'mid', 'far'].map(n => model(`tanks/out/tank_${n}.glb`)), ...['shell', 'inner', 'roof'].map(n => picture(`tanks/out/tex/${n}.jpg`))]); K = k; const TX = { shell, inner, roof }
   for (const t of [near, mid, far]) t.traverse(o => { if (!o.isMesh) return; const n = o.material.name, p = TX[K.pictures[n]]; if (p) o.material.map = p; o.castShadow = !/glass|status|crude/.test(n); o.receiveShadow = !/glass|crude/.test(n); if (/glass/.test(n)) { o.renderOrder = 4; o.material.depthWrite = false } })
@@ -13,7 +20,9 @@ export class Tank {
   constructor(place, x, z) { this.place = place; this.g = new T.Group(); this.g.position.set(x, place.base_height, z); this.g.rotation.y = place.turn_deg * Math.PI / 180; this.tone = 'grey'; this.goal = null; this.level = K.lowest_roof; this.open = 0; this.want = 0; this.detail('far') }
   /** level: metres, or null when the sheet states none (roof then rests at its lowest place and no crude is drawn) */
   set(level, tone) { this.goal = level === null || level === undefined ? null : Math.min(Math.max(level, 0), K.wall_height - .4); this.tone = tone in rings ? tone : 'grey'; this.ring(); this.dirty = true }
-  detail(w) { if (this.w == w) return false; this.w = w; this.m = L[w].clone(); this.g.clear(); this.g.add(this.m); this.N = {}; for (const n of ['roof', 'crude', 'crude_line', 'glass', 'shell', 'ladder', 'status']) this.N[n] = this.m.getObjectByName(n); this.own = null; this.ring(); this.pose(); return true }
+  detail(w) { if (this.w == w) return false; this.w = w; this.m = L[w].clone(); this.g.clear(); this.g.add(this.m); if (this.glow) this.g.add(this.glow); this.N = {}; for (const n of ['roof', 'crude', 'crude_line', 'glass', 'shell', 'ladder', 'status']) this.N[n] = this.m.getObjectByName(n); this.own = null; this.ring(); this.pose(); return true }
+  /** on = its figures were saved in the last 24 hours */
+  fresh(on) { if (!on == !this.glow) return; if (on) { this.glow = beacon(); this.g.add(this.glow) } else { this.g.remove(this.glow); this.glow = null } }
   ring() { this.N.status?.traverse(o => { if (o.isMesh) o.material = rings[this.tone] }) }
   pose() {
     const { N, level, open } = this, y = Math.max(level - .2, K.lowest_roof), l = K.ladder, oil = this.goal !== null && level > .02; N.roof.position.y = y
@@ -24,7 +33,7 @@ export class Tank {
   }
   /** true = something moved, so the shadows must be drawn again */
   update(dt, fast) {
-    const goal = this.goal ?? 0; let moved = false
+    const goal = this.goal ?? 0; let moved = false; if (this.glow) { this.glow.visible = this.open < .02; this.glow.wave.scale.setScalar(58 + 34 * run) }       // an opened tank shows its crude, not its beacon
     if (Math.abs(this.level - goal) > .001) { this.level = fast ? goal : this.level + (goal - this.level) * Math.min(1, dt * 3); if (Math.abs(this.level - goal) < .01) this.level = goal; moved = true }
     if (this.open != this.want) { const s = fast ? 1 : dt / .8; this.open = this.want > this.open ? Math.min(this.want, this.open + s) : Math.max(this.want, this.open - s); moved = true }
     if (moved || this.dirty) { this.pose(); this.dirty = false; return true } return false
