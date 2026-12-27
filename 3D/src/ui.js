@@ -1,0 +1,91 @@
+// Everything that is not 3D: the list on the left, the tank panel on the right, the name labels, the legend.
+import { BLANK, date, figure, loadHistory, loadWatch, metres, none, round, STATES, toneOf, total } from './data.js'
+import { groupWatchHistory, isDone, markCounts } from './watch-history.js'
+const $ = s => document.querySelector(s), plural = (n, w) => `${n} ${w}${n == 1 ? '' : 's'}`
+export function h(tag, props, ...kids) { const e = document.createElement(tag); for (const [k, v] of Object.entries(props || {})) if (k == 'on') for (const [n, f] of Object.entries(v)) e.addEventListener(n, f); else if (k == 'class') e.className = v; else if (v !== false && v !== null && v !== undefined) e.setAttribute(k, v === true ? '' : v); e.append(...kids.flat().filter(x => x !== null && x !== undefined && x !== false)); return e }
+const holdText = s => s.tanks ? `${s.holding} of ${s.tanks} hold crude` : 'No tanks listed', sumNote = s => s.holding > s.stated ? `volume stated for ${s.stated} of ${s.holding}` : ''
+const groups = (tanks, f) => { const m = new Map(); for (const t of tanks) { const k = f(t); m.has(k) ? m.get(k).push(t) : m.set(k, [t]) } return [...m] }
+
+export class UI {
+  /** act: { home, site(key), tank(tag), close, zoom(factor), north } */
+  constructor(act) {
+    this.act = act; this.labels = []; this.box = $('#labels'); this.token = 0
+    $('#home').addEventListener('click', act.home); $('#in').addEventListener('click', () => act.zoom(.6)); $('#out').addEventListener('click', () => act.zoom(1.7)); $('#north').addEventListener('click', act.north)
+    addEventListener('keydown', e => { if (e.key == 'Escape') act.close() })
+    $('#legend').append(...STATES.map(([, tone, text]) => h('span', {}, h('i', { class: 'dot ' + tone }), text)), h('span', {}, h('b', { class: 'q' }, '?'), 'tank number not confirmed on site'))
+  }
+  progress(p, text) { if ($('#loading')?.classList.contains('failed')) return; $('#bar').style.transform = `scaleX(${p})`; if (text) $('#loadtext').textContent = text }
+  ready() { document.body.classList.add('ready'); setTimeout(() => $('#loading').remove(), 900) }
+  fail(text) { $('#loadtext').textContent = text; $('#loading').classList.add('failed'); $('#retry').hidden = false; $('#retry').onclick = () => location.reload() }
+  busy(name) { const b = $('#busy'); b.hidden = !name; if (name) b.textContent = `Loading ${name} in detail` }
+  credit(text) { $('#creditfull').textContent = text }
+
+  /** Draws the list again from the sheet. Nothing here is written in advance: names, counts and sums all come from the data. */
+  sheet(sheet, places) {
+    this.data = sheet; this.places = places; $('#sample').hidden = !sheet.sample; $('#asof').textContent = sheet.newestDate ? 'Latest reading ' + date(sheet.newestDate) : 'No readings yet'
+    const all = total(sheet.tanks); $('#homesum').replaceChildren(h('b', {}, round(all.value)), ' m³'); $('#homenote').textContent = [holdText(all), sumNote(all)].filter(Boolean).join(', '); this.list()
+    for (const l of this.labels) l.fill?.(); if (this.tag) this.tank(this.tag, true)
+  }
+  list() {
+    const { site, tag } = this, keep = $('#sites').scrollTop
+    $('#home').setAttribute('aria-pressed', String(!site))
+    $('#sites').replaceChildren(...this.data.sites.map(s => {
+      const own = this.data.tanks.filter(t => t.siteKey == s.key), sum = total(own), open = s.key == site
+      return h('li', { class: open ? 'open' : '' },
+        h('button', { class: 'site', 'aria-expanded': String(open), 'data-site': s.key, on: { click: () => this.act.site(s.key) } }, h('span', { class: 'name' }, s.name), h('span', { class: 'sum' }, h('b', {}, round(sum.value)), ' m³'), h('span', { class: 'note' }, holdText(sum)), h('span', { class: 'dots', 'aria-hidden': 'true' }, own.map(t => h('i', { class: 'dot ' + toneOf(t) })))),
+        open && h('div', { class: 'tanks' }, sumNote(sum) && h('p', { class: 'small' }, `Volume stated for ${sum.stated} of the ${sum.holding} tanks that hold crude.`), groups(own, t => t.module || 'Other').map(([m, list]) => h('div', {}, h('h3', {}, m), list.map(t => h('button', { class: 'row', 'data-tag': t.tag, 'aria-pressed': String(t.tag == tag), on: { click: () => this.act.tank(t.tag) } }, h('i', { class: 'dot ' + toneOf(t) }), h('span', { class: 'tag' }, t.tag), h('span', { class: 'meter' }, h('i', { style: `width:${Math.min(100, Math.max(0, t.pct || 0))}%` })), h('span', { class: 'lv' }, metres(t.levelM)))))))) }), matchMedia('(max-width:759px)').matches ? h('li', { class: 'key' }, [...$('#legend').children].map(e => e.cloneNode(true))) : '')
+    $('#sites').scrollTop = keep
+  }
+  show(site, tag) { const same = site == this.site && tag == this.tag; this.site = site; if (!same) { const was = this.tag; this.tag = tag; this.list(); document.body.dataset.at = tag ? 'tank' : site ? 'site' : 'map'; if (tag) this.tank(tag); else if (was) this.shut() } }
+  shut() { $('#panel').classList.remove('on'); $('#panel').inert = true; this.token++ }
+
+  tank(tag, refresh) {
+    const t = this.data.tanks.find(x => x.tag == tag), p = $('#panel'), at = this.places[tag]; if (!t) return this.act.close(); if (refresh && this.full) return; this.full = false; this.token++
+    const read = t.readMethod ? (/\d{4}/.test(t.readMethod) || !t.asOfDate ? t.readMethod : `${t.readMethod}, ${date(t.asOfDate)}`) : t.asOfDate ? `${date(t.asOfDate)}, method not stated` : BLANK, row = (k, v) => h('div', {}, h('dt', {}, k), h('dd', {}, v)), tone = toneOf(t), size = [at?.diameter && `${at.diameter} m across`, !none(t.shellHeightM) && `wall ${metres(t.shellHeightM)}`].filter(Boolean).join(', ')
+    p.replaceChildren(h('header', {}, h('div', {}, h('h2', {}, tag), h('p', {}, [t.siteName, t.module, t.unit].filter(Boolean).join(' · '))), h('button', { class: 'x', 'aria-label': 'Close tank panel', on: { click: this.act.close } }, '✕')),
+      h('div', { class: 'body' },
+        h('p', { class: 'state' }, h('b', { class: 'chip ' + tone }, t.stateLabel || (t.reported ? 'Status not stated' : 'Never reported')), t.stateNote && h('span', {}, t.stateNote)),
+        h('div', { class: 'level' }, h('p', {}, h('b', {}, none(t.levelM) ? BLANK : t.levelM.toFixed(2)), h('span', {}, none(t.shellHeightM) ? ' m' : ` m of ${metres(t.shellHeightM)}`), h('em', {}, none(t.pct) ? 'level not stated' : t.pct + '%')), h('div', { class: 'meter big' }, h('i', { style: `width:${Math.min(100, Math.max(0, t.pct || 0))}%` }))),
+        h('dl', {}, row('Crude', t.grade || BLANK), row('Volume', none(t.m3) ? BLANK : figure(t.m3) + ' m³'), row('Barrels', none(t.bbl) ? BLANK : figure(t.bbl) + ' bbl'), row('Tonnes', none(t.t) ? BLANK : figure(t.t) + ' t'), row('Free height', metres(t.ullageM)), !t.holding && row('Can receive crude', t.canReceive === true ? 'Yes' : t.canReceive === false ? 'No' : 'Not stated'), row('Reading', read), size && row('Size', size)),
+        h('section', { class: 'watch' }, h('h3', {}, 'Latest watch point'), h('p', {}, t.reported ? t.watchPoint || 'No watch point on the latest return.' : 'No return has ever been entered for this tank.')),
+        h('button', { class: 'main', on: { click: () => this.history(t) } }, 'Full history'),
+        !at ? h('p', { class: 'small' }, 'This tank has no place on the 3D map yet.') : !at.confirmed && h('p', { class: 'small' }, h('b', { class: 'q' }, '?'), `Not confirmed: the site has not yet checked which tank in ${t.module || 'this group'} is ${tag}. The figures belong to ${tag}. Its place on the map may be another tank's.`)))
+    p.setAttribute('aria-label', 'Tank ' + tag); p.inert = false; p.classList.add('on'); p.querySelector('.body').scrollTop = 0
+  }
+  async history(t) {
+    this.full = true; const my = ++this.token, p = $('#panel'), body = h('div', { class: 'body' }, h('p', { class: 'small' }, 'Loading the history')), back = () => { this.tank(t.tag); p.querySelector('.main').focus() }
+    p.replaceChildren(h('header', {}, h('div', {}, h('h2', {}, t.tag), h('p', {}, 'Full history')), h('button', { class: 'x', 'aria-label': 'Close tank panel', on: { click: this.act.close } }, '✕')), h('button', { class: 'back', on: { click: back } }, '← Back to the tank'), body); p.querySelector('.back').focus()
+    try {
+      const [hist, watch] = await Promise.all([loadHistory(t.tag), loadWatch(t.tag)]); if (my != this.token) return; const items = groupWatchHistory(watch.entries), c = markCounts(items)
+      body.replaceChildren(h('h3', {}, 'Watch points'), items.length ? h('p', { class: 'small' }, `${c.open} open, ${c.done} done`) : h('p', {}, 'No watch point has been written for this tank.'),
+        h('ol', { class: 'notes' }, items.map(i => h('li', {}, h('p', { class: 'when' }, i.days > 1 ? `${date(i.firstDate)} to ${date(i.lastDate)}, ${plural(i.days, 'day')}` : date(i.firstDate), h('b', { class: isDone(i) ? 'done' : 'todo' }, isDone(i) ? 'Done' : 'Open')), h('p', {}, i.text), i.replaced.map(r => h('p', { class: 'small' }, `Earlier on ${date(r.asOfDate)}: ${r.text}`)), i.by && h('p', { class: 'small' }, 'Written by ' + i.by)))),
+        h('h3', {}, 'Readings'), hist.issues.length ? h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Date'), h('th', {}, 'Level'), h('th', {}, 'Volume m³'), h('th', {}, 'Status'))), h('tbody', {}, hist.issues.map(r => h('tr', {}, h('td', {}, date(r.asOfDate)), h('td', {}, metres(r.levelM)), h('td', {}, figure(r.m3)), h('td', {}, r.stateLabel || BLANK))))) : h('p', {}, 'No reading has been entered for this tank.'))
+    } catch (e) { if (my == this.token) body.replaceChildren(h('p', {}, 'The history could not be loaded.'), h('button', { class: 'main', on: { click: () => this.history(t) } }, 'Try again')) }
+  }
+
+  // ── Labels that stand on places in the scene ──
+  siteLabel(key, at) {
+    const e = h('button', { class: 'pin', tabindex: -1, on: { click: () => this.act.site(key) } }), l = { e, at, kind: 'map', prio: 0, fill: () => { const s = this.data.sites.find(x => x.key == key); l.off = !s; if (s) { const sum = total(this.data.tanks.filter(t => t.siteKey == key)); e.replaceChildren(h('b', {}, s.name), h('span', {}, `${round(sum.value)} m³`), h('small', {}, holdText(sum))) } l.w = 0 } }; this.add(l)
+  }
+  tankLabel(tag, at, site) {
+    const e = h('button', { class: 'flag', tabindex: -1, on: { click: () => this.act.tank(tag) } }), l = { e, at, tag, site, kind: 'tank', prio: 1, fill: () => { const t = this.data.tanks.find(x => x.tag == tag); l.off = !t; if (t) e.replaceChildren(h('i', { class: 'dot ' + toneOf(t) }), h('b', {}, tag, !this.places[tag].confirmed && h('sup', { class: 'q' }, '?')), h('span', {}, none(t.pct) ? BLANK : t.pct + '%')); l.w = 0 } }; this.add(l)
+  }
+  placeLabel(name, at, site) { this.add({ e: h('div', { class: 'place' }, name), at, site, kind: 'place', prio: 2 }) }
+  add(l) { this.box.append(l.e); this.labels.push(l); l.on = false; if (this.data) l.fill?.() }
+  /** project(at) -> [x, y, distance] on the screen, or null when behind the camera */
+  layout(project, { dist, site, tag, W, H }) {
+    const placed = [], order = [...this.labels].sort((a, b) => (a.tag && a.tag == tag ? -1 : a.prio) - (b.tag && b.tag == tag ? -1 : b.prio) || (a.kind == 'map' ? (b.first || 0) - (a.first || 0) : (a.d || 0) - (b.d || 0)))       // site names keep one order; one that found no room goes first from then on
+    for (const l of order) {
+      const want = !l.off && (l.kind == 'map' ? dist > 32e3 : l.site == site && dist < (l.kind == 'tank' ? 12e3 : 16e3) && !(l.kind == 'place' && dist < 500)), s = want && project(l.at); if (!want && l.kind == 'map') l.spot = undefined; let on = !!s && s[0] > -40 && s[0] < W + 40 && s[1] > 0 && s[1] < H + 20
+      if (on) {
+        l.d = s[2]; if (!l.w) { l.e.classList.add('on'); l.w = l.e.offsetWidth; l.h = l.e.offsetHeight }
+        // when names would cover each other, a tank's name moves up on a longer stem and a site's name moves beside its place; the spot it had is tried first, so nothing jumps about
+        const box = ([x, up]) => [s[0] + x - l.w / 2 - 2, s[1] - l.h - up - 1, s[0] + x + l.w / 2 + 2, s[1] - up + 1], free = c => { const r = box(c); return !placed.some(q => q[0] < r[2] && q[2] > r[0] && q[1] < r[3] && q[3] > r[1]) }
+        const spots = l.kind == 'place' ? [[0, 0]] : l.kind == 'map' ? [[0, 14], [l.w / 2 + 12, -l.h / 2], [-l.w / 2 - 12, -l.h / 2], [0, -l.h - 12]] : [0, 1, 2, 3, 4, 5, 6, 7].map(n => [0, 14 + n * (l.h + 4) * .5]), old = spots[l.spot]
+        let n = old && free(old) && (!l.spot || l.kind == 'map' || !free(spots[0]) || l.hold-- > 0) ? l.spot : spots.findIndex(free); on = n >= 0; if (!on && l.kind == 'map') l.first = 1
+        if (on) { const [x, up] = spots[n]; if (l.spot != n) { l.spot = n; l.hold = 40 } l.e.style.setProperty('--stem', x || up < 0 ? '0px' : up - 2 + 'px'); placed.push(box([x, up])); l.e.style.transform = `translate(${(s[0] + x - l.w / 2).toFixed(1)}px,${(s[1] - l.h - up).toFixed(1)}px)` }
+      }
+      if (l.on != on || l.e.classList.contains('on') != on) { l.on = on; l.e.classList.toggle('on', on) } if (l.tag) l.e.classList.toggle('sel', l.tag == tag)
+    }
+  }
+}

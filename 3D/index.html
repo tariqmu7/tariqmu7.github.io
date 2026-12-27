@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>EPROM 3D Strategic Tanks</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="scene" aria-label="3D map of the strategic tanks. The same figures are in the list beside it."></canvas>
+<div id="labels"></div>
+<nav id="rail" aria-label="Sites and tanks">
+  <header><img src="img/eprom-logo.png" alt="EPROM"><h1>Strategic <span>crude tanks</span></h1><p id="asof"></p></header>
+  <button id="home" class="site"><span class="name">All sites</span><span class="sum" id="homesum"></span><span class="note" id="homenote"></span></button>
+  <ul id="sites"></ul>
+</nav>
+<aside id="panel" role="region" inert></aside>
+<p id="sample" hidden><b>Sample data</b> The figures are invented</p>
+<p id="busy" role="status" hidden></p>
+<div id="tools"><button id="north" aria-label="Turn the map so north is up" title="North up"><svg id="needle" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l5 10H7z" fill="#00529B"/><path d="M12 22l5-10H7z" fill="#b9c6d2"/></svg></button><button id="in" aria-label="Closer" title="Closer">+</button><button id="out" aria-label="Further away" title="Further away">−</button></div>
+<footer><div id="legend"></div><details id="credit"><summary>Contains modified Copernicus Sentinel data 2026 · Copernicus DEM · © OpenStreetMap contributors</summary><p id="creditfull"></p></details></footer>
+<div id="loading"><img src="img/eprom-logo.png" alt="EPROM"><p id="loadtext" role="status">Loading the map</p><div class="track"><i id="bar"></i></div><button id="retry" class="main" hidden>Try again</button></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
