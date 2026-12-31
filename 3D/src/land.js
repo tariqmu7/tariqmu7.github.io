@@ -10,11 +10,11 @@ const HOLES = `for(int i=0;i<4;i++){vec4 h=uHoles[i]; if(vWp.x>h.x&&vWp.x<h.z&&v
 const EDGE = `float edgeFade(vec3 p){vec2 a=min(p.xz-uEdge.xy,uEdge.zw-p.xz); return smoothstep(0.,1.,clamp(min(a.x,a.y)/7000.,0.,1.));}`
 
 export function sky() {
-  const m = new T.Mesh(new T.SphereGeometry(1, 32, 16), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, depthTest: false, fog: false, uniforms: { ...U, uBlue: { value: lin('#00529B') }, uGreen: { value: lin('#8CC63F') }, uTop: { value: lin('#6fa6d6') } },
+  const m = new T.Mesh(new T.SphereGeometry(1, 32, 16), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, depthTest: false, fog: false, uniforms: { ...U, uBlue: { value: lin('#00529B') }, uGreen: { value: lin('#8CC63F') }, uTop: { value: lin('#6fa6d6') }, uPaper: { value: lin('#E6EDF5') } },
     vertexShader: `varying vec3 vD; void main(){vD=position; vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*position,1.); gl_Position=p.xyww;}`,
-    fragmentShader: `varying vec3 vD; uniform vec3 uHaze,uBlue,uGreen,uTop; uniform vec2 uRes; uniform float uAir;
+    fragmentShader: `varying vec3 vD; uniform vec3 uHaze,uBlue,uGreen,uTop,uPaper; uniform vec2 uRes; uniform float uAir;
       void main(){ vec2 q=gl_FragCoord.xy/uRes; float r=uRes.x/uRes.y;
-        vec3 paper=mix(vec3(1.),uBlue,.30*exp(-2.6*length((q-vec2(.0,.62))*vec2(r*.8,1.)))); paper=mix(paper,uGreen,.42*exp(-2.6*length((q-vec2(1.,.36))*vec2(r*.8,1.))));
+        vec3 paper=mix(uPaper,uBlue,.16*exp(-2.6*length((q-vec2(.0,.62))*vec2(r*.8,1.)))); paper=mix(paper,uGreen,.24*exp(-2.6*length((q-vec2(1.,.36))*vec2(r*.8,1.))));
         vec3 air=mix(uHaze,uTop,pow(clamp(normalize(vD).y*1.6,0.,1.),.7));
         gl_FragColor=vec4(mix(paper,air,uAir),1.);
         #include <colorspace_fragment>

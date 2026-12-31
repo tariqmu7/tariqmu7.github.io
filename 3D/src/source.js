@@ -7,7 +7,7 @@ let keys, first, me = null, until = 0, arrived = null, renewed = 0
 
 // ── Login ──
 const gate = document.createElement('div'); gate.id = 'gate'; gate.hidden = true; gate.setAttribute('role', 'dialog'); gate.setAttribute('aria-modal', 'true'); gate.setAttribute('aria-labelledby', 'gatename')
-gate.innerHTML = `<img src="img/eprom-logo.png" alt="EPROM"><h1 id="gatename">Strategic <span>crude tanks</span></h1><p id="gatetext" role="status"></p><div id="gatebutton"></div><button id="gateother" class="main" hidden>Use another account</button><p class="small">Use the Google account your administrator put on the sheet's list of people. The same sign-in opens the dashboard and the entry app.</p>`
+gate.innerHTML = `<div class="gatecard"><header><img src="img/eprom-logo.png" alt="EPROM"><h1 id="gatename">Strategic <span>crude tanks</span></h1></header><div class="in"><p id="gatetext" role="status"></p><div id="gatebutton"></div><button id="gateother" class="main" hidden>Use another account</button><p class="small">Use the Google account your administrator put on the sheet's list of people. The same sign-in opens the dashboard and the entry app.</p></div></div>`
 document.body.append(gate)
 const under = () => [...document.body.children].filter(e => e != gate && e.tagName != 'SCRIPT')
 function show(say, button = true) {

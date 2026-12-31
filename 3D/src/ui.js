@@ -83,7 +83,7 @@ export class UI {
 
   // ── Labels that stand on places in the scene ──
   siteLabel(key, at) {
-    const e = h('button', { class: 'pin', tabindex: -1, on: { click: () => this.act.site(key) } }), l = { e, at, kind: 'map', prio: 0, fill: () => { const s = this.data.sites.find(x => x.key == key); l.off = !s; if (s) { const own = this.data.tanks.filter(t => t.siteKey == key), sum = total(own), n = freshOf(own).length; e.replaceChildren(h('b', {}, s.name), h('span', {}, `${round(sum.value)} m³`), h('small', {}, holdText(sum)), n > 0 && h('em', {}, `${n} `, h('i', { class: 'wide' }, 'updated in 24 h'), h('i', { class: 'slim' }, 'new'))) } l.w = 0 } }; this.add(l)
+    const e = h('button', { class: 'pin', tabindex: -1, on: { click: () => this.act.site(key) } }), l = { e, at, kind: 'map', prio: 0, fill: () => { const s = this.data.sites.find(x => x.key == key); l.off = !s; if (s) { const own = this.data.tanks.filter(t => t.siteKey == key), sum = total(own), n = freshOf(own).length; e.replaceChildren(h('b', {}, s.name), h('span', {}, `${round(sum.value)} m³`), h('small', {}, holdText(sum)), n > 0 ? h('em', {}, `${n} `, h('i', { class: 'wide' }, 'updated in 24 h'), h('i', { class: 'slim' }, 'new')) : '') } l.w = 0 } }; this.add(l)
   }
   tankLabel(tag, at, site) {
     const e = h('button', { class: 'flag', tabindex: -1, on: { click: () => this.act.tank(tag) } }), l = { e, at, tag, site, kind: 'tank', prio: 1, fill: () => { const t = this.data.tanks.find(x => x.tag == tag); l.off = !t; if (t) e.replaceChildren(h('i', { class: 'dot ' + toneOf(t) }), h('b', {}, tag, !this.places[tag].confirmed && h('sup', { class: 'q' }, '?')), h('span', {}, none(t.pct) ? BLANK : t.pct + '%'), isFresh(t) ? age(t) : ''); l.w = 0 } }; this.add(l)

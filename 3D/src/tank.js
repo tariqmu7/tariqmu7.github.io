@@ -1,7 +1,7 @@
 // One tank: three levels of detail, floating roof, see-through wall, status ring.
 import * as T from 'three'
 import { json, model, picture } from './files.js'
-export const TONES = { green: '#1b6b3a', blue: '#1f6f8b', amber: '#8a6410', grey: '#5a6472', red: '#c02828' }      // same as the present dashboard
+export const TONES = { green: '#1F7238', blue: '#1f6f8b', amber: '#8F6800', grey: '#5a6472', red: '#C22535' }      // = the status colours in style.css (EPROM Style 3)
 const RING = { green: '#2fae5d', blue: '#2a9fd0', amber: '#eba21a', grey: '#aeb8c4', red: '#e53935' }              // the same five, brighter so they read on sand
 let K, L = {}; const rings = {}
 // The beacon of a tank updated in the last 24 hours: a soft column of light and a ring that runs outward. Both in the house lime, no status has that colour.
